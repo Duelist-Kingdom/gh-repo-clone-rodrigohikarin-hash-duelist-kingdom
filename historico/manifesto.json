@@ -1,0 +1,173 @@
+[
+  {
+    "file": "duelist-kingdom-desktop-app.bundle",
+    "bytes": 41166705,
+    "sha256": "25f2a4923e10d69fe51b75758b1907cbc552044fc9769f0d1942288e8147848f",
+    "parts": [
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part001",
+        "bytes": 2097152,
+        "sha256": "a32850d90ecca7a5d01e1c55beb14d336e054741fe1d23101bad4a7c7e2578ac"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part002",
+        "bytes": 2097152,
+        "sha256": "7ee3693bcf2f662610bcf8a2d60286f9d6143965ef3114544397def23593aa67"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part003",
+        "bytes": 2097152,
+        "sha256": "272d74cd8367b6f4bc40ba38b3198f46435df9be9ecf1df935cd598221f6d0b7"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part004",
+        "bytes": 2097152,
+        "sha256": "79608fa6bde4aa787ce3411cdaa347dd6fce35d75aff7089506fd504e4ae634a"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part005",
+        "bytes": 2097152,
+        "sha256": "b124a2c83592ccedf9690c96b7cbdcbcefde86c2ef3af50a3511fee10fcac62c"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part006",
+        "bytes": 2097152,
+        "sha256": "81e4d52036587ed555cf3aad686e247788adb3e9b872b4769578e20e837f1787"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part007",
+        "bytes": 2097152,
+        "sha256": "9685033c936fc46f1a3386437b8c4aa85e35de56eb953d457d7c44d43d31db7e"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part008",
+        "bytes": 2097152,
+        "sha256": "d0e8e4cef1e0eb1893cf5467555cbbfa49990f14bd2d227f0e18a03dca12ea08"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part009",
+        "bytes": 2097152,
+        "sha256": "423d071df0acd583ecb5ec3713c367f90f94e53931c187af67a118c2a1a7dd61"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part010",
+        "bytes": 2097152,
+        "sha256": "c983236ed21ada25c1a08eba056b82aeb58ba02ee2227fd464fb8653a4cd0265"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part011",
+        "bytes": 2097152,
+        "sha256": "5b78caf478f3f321d485e0cc5630870be9d1bad41a5761639068cac42c613c50"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part012",
+        "bytes": 2097152,
+        "sha256": "ae8ea3bd4b1b90cfdad051ed9789dc05f18d9d9ee1b903a8179e715404a1573a"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part013",
+        "bytes": 2097152,
+        "sha256": "36a73fbb61d8e8f76ad0d2b68b18969a0500a8dd703d4eebb9aa064910603d15"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part014",
+        "bytes": 2097152,
+        "sha256": "a9f999db44b5ebce240d05673bda4433f98fe6e42fe9680fce0fc4dfb173aca7"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part015",
+        "bytes": 2097152,
+        "sha256": "73ca0aca03d36df1397d3053c1405e49b595eb02809c671e4234886e5fa3f267"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part016",
+        "bytes": 2097152,
+        "sha256": "ff5ed696476bd6205fba4c0b9955cad8f95fb9074e678b32ec8f4505b0342331"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part017",
+        "bytes": 2097152,
+        "sha256": "4f53b477792bda5bc9f4671efe1ef8eeef3fa525f479e7d649aca617a455295b"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part018",
+        "bytes": 2097152,
+        "sha256": "79759cee65dd2daec33aeb7fbe816a1ff1439c8f64724245517ba4d27c7226d1"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part019",
+        "bytes": 2097152,
+        "sha256": "6f96acc5d2c00235c3e46e71a03dda8587b59fd2f9b2bb8c3108b712711a583a"
+      },
+      {
+        "file": "duelist-kingdom-desktop-app.bundle.part020",
+        "bytes": 1320817,
+        "sha256": "0ff98e9a77d9b9ec5317b4dab45517e48b1231d881ec9d52b912706d9bbe19c8"
+      }
+    ]
+  },
+  {
+    "file": "duelist-kingdom-web.bundle",
+    "bytes": 16952058,
+    "sha256": "239b5f0a4abafc1f4df6d54ab89bf39ce7ff1594aae3470bf7c679c885cb1477",
+    "parts": [
+      {
+        "file": "duelist-kingdom-web.bundle.part001",
+        "bytes": 2097152,
+        "sha256": "faf68928c3cb5ad5928a229c005dee76fc4e73bd6679516506eee1755daa5925"
+      },
+      {
+        "file": "duelist-kingdom-web.bundle.part002",
+        "bytes": 2097152,
+        "sha256": "0df42d853075010b6a434d43344bc834dfa6d304c46dc8f3d597f744a2abeb8c"
+      },
+      {
+        "file": "duelist-kingdom-web.bundle.part003",
+        "bytes": 2097152,
+        "sha256": "f781b796ee39d4d9cb3e9197a8914fbdffc148262855ef8b47c25ff7b2465899"
+      },
+      {
+        "file": "duelist-kingdom-web.bundle.part004",
+        "bytes": 2097152,
+        "sha256": "743a06dfcf62247d8d77d83ecbe94c91b21df2287d2fc5ffa7c87f265468fb9b"
+      },
+      {
+        "file": "duelist-kingdom-web.bundle.part005",
+        "bytes": 2097152,
+        "sha256": "ed9e1b4a2718a0118f237efbbd2ca1a20eb9caad4d651e9d17e266cc9eb4004f"
+      },
+      {
+        "file": "duelist-kingdom-web.bundle.part006",
+        "bytes": 2097152,
+        "sha256": "ace0f14e2a888ef455ceee8611020e691cdd66b6c2360d7a24dd7b45d278e70d"
+      },
+      {
+        "file": "duelist-kingdom-web.bundle.part007",
+        "bytes": 2097152,
+        "sha256": "4209c2851b7c3a17653b610b68a08749840867dfe897ee0b60aa93648c620905"
+      },
+      {
+        "file": "duelist-kingdom-web.bundle.part008",
+        "bytes": 2097152,
+        "sha256": "1b4c210bc9fd805c578d60a0186a55223e11fae193fd15158dd5b93114bdcfb2"
+      },
+      {
+        "file": "duelist-kingdom-web.bundle.part009",
+        "bytes": 174842,
+        "sha256": "5fd6e50f3dc7511072cd473ba6f9e337f9ebb74e9b629c2db539569d35f7686a"
+      }
+    ]
+  },
+  {
+    "file": "avalon-cloud.bundle",
+    "bytes": 80143,
+    "sha256": "8ba8243b52b83af50316bcc0d576ce5e63dda2ac706c8af1154ad66827a52371",
+    "parts": [
+      {
+        "file": "avalon-cloud.bundle.part001",
+        "bytes": 80143,
+        "sha256": "8ba8243b52b83af50316bcc0d576ce5e63dda2ac706c8af1154ad66827a52371"
+      }
+    ]
+  }
+]

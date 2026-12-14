@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-13",
+  "windows219": {
+    "build": true,
+    "tests": 15,
+    "failed": 0,
+    "selfTest": true,
+    "installerCompiled": true
+  },
+  "windows224": {
+    "build": true,
+    "tests": 17,
+    "failed": 0,
+    "selfTest": true,
+    "installerCompiled": true
+  },
+  "web": {
+    "build": true,
+    "tests": 55,
+    "failed": 0,
+    "validatedAtOriginalPublishedCheckout": true
+  },
+  "cloud": {
+    "build": true,
+    "tests": 5,
+    "failed": 0,
+    "validatedAtDeliveryCheckout": true,
+    "dependencies": {
+      "next": "16.4.6",
+      "react": "19.3.1",
+      "@clerk/nextjs": "7.10.10",
+      "@libsql/client": "0.17.4"
+    }
+  },
+  "visualStudioOpened": false,
+  "productionGoogleOAuthVerified": false,
+  "productionClerkVerified": false,
+  "productionTursoSyncVerified": false,
+  "installedApplicationChanged": false,
+  "realDatabaseIncluded": false,
+  "githubOrgPushCompleted": false,
+  "pullRequestOpened": false,
+  "invitationsSent": false
+}
