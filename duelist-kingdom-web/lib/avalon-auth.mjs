@@ -12,6 +12,7 @@ export function createAvalonAuth(
     googleClientSecret,
     sendResetPassword,
     backgroundTask,
+    ipAddressHeaders = ['cf-connecting-ip'],
   } = {},
 ) {
   if (typeof secret !== 'string' || secret.length < 32)
@@ -73,7 +74,7 @@ export function createAvalonAuth(
       useSecureCookies: !local,
       defaultCookieAttributes: { httpOnly: true, sameSite: 'lax', secure: !local },
       database: { generateId: () => randomUUID() },
-      ipAddress: { ipAddressHeaders: ['cf-connecting-ip'] },
+      ipAddress: { ipAddressHeaders },
     },
     rateLimit: {
       enabled: true,
@@ -108,6 +109,8 @@ export function hostedAuth(env, backgroundTask) {
   if (!auth || (backgroundTask && !auth.options.advanced?.backgroundTasks)) {
     auth = createAvalonAuth(env.DB, {
       secret: env.AVALON_AUTH_SECRET,
+      ipAddressHeaders: env.VERCEL ? ['x-forwarded-for'] : ['cf-connecting-ip'],
+      local: env.AVALON_LOCAL === '1' && env.NODE_ENV !== 'production' && !env.VERCEL,
       googleClientId: env.AVALON_GOOGLE_CLIENT_ID,
       googleClientSecret: env.AVALON_GOOGLE_CLIENT_SECRET,
       sendResetPassword: recoveryMailer(env),

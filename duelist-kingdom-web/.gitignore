@@ -48,3 +48,5 @@ yarn-error.log*
 /Dados-de-teste/
 /Navegador-de-teste/
 /fixtures/
+
+!.env.example
