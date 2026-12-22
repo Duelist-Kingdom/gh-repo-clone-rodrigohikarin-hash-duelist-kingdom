@@ -1,0 +1,122 @@
+.calendar-event-image {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  margin: 0 0 20px;
+  background: #2032470d;
+}
+.calendar-event-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+  aspect-ratio: 16/9;
+}
+.calendar-checkin-box {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cal-line, var(--line));
+}
+.calendar-checkin-box > strong {
+  font-size: 14px;
+  color: var(--cal-accent, var(--accent));
+}
+.calendar-checkin-box button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #173c50;
+  border-radius: 9px;
+  background: #173c50;
+  color: #fff;
+  font:
+    600 14px 'DM Sans',
+    Arial,
+    sans-serif;
+  cursor: pointer;
+}
+.calendar-checkin-box button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.calendar-checkin-box button[data-calendar-checkin='cancel'] {
+  color: var(--cal-ink, var(--ink));
+  background: transparent;
+  border-color: var(--cal-line, var(--line));
+}
+.calendar-checkin-box p,
+.calendar-checkin-box [role='status'],
+.calendar-checkin-closed {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cal-muted, var(--muted));
+}
+.calendar-checkin-box a {
+  font-size: 16px;
+  font-weight: 600;
+}
+.calendar-checkin-box label {
+  display: grid;
+  gap: 8px;
+  font-size: 16px;
+}
+.calendar-checkin-box input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--cal-line, var(--line));
+  border-radius: 9px;
+  padding: 10px;
+  font: inherit;
+  background: var(--cal-surface, var(--surface));
+  color: var(--cal-ink, var(--ink));
+}
+.calendar-checkin-box small {
+  font-size: 14px;
+  color: var(--cal-muted, var(--muted));
+}
+.calendar-page .image-editor {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--cal-line);
+}
+.calendar-page .image-editor p {
+  font-size: 14px;
+  color: var(--cal-muted);
+}
+.image-editor img {
+  max-width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  display: block;
+  margin: 16px 0;
+  border-radius: 12px;
+}
+.calendar-page .checkin-option {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.calendar-page .checkin-option input {
+  min-height: 24px;
+  width: 24px;
+}
+.calendar-page #checkin-list {
+  font-size: 16px;
+  margin-top: 20px;
+}
+.calendar-page #checkin-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.calendar-page #checkin-list td,
+.calendar-page #checkin-list th {
+  padding: 12px;
+  border-bottom: 1px solid var(--cal-line);
+  text-align: left;
+  font-size: 14px;
+  background: var(--cal-surface);
+  color: var(--cal-ink);
+}

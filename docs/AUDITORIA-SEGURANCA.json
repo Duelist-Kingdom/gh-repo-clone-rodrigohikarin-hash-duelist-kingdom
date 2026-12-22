@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "secrets": [],
+  "privatePaths": [],
+  "repositories": [
+    {
+      "name": "duelist-kingdom-desktop-app",
+      "trackedFiles": 261,
+      "textFilesScanned": 209,
+      "historicalBlobsScanned": 131,
+      "envExamples": 2
+    },
+    {
+      "name": "duelist-kingdom-web",
+      "trackedFiles": 304,
+      "textFilesScanned": 285,
+      "historicalBlobsScanned": 526,
+      "envExamples": 1
+    },
+    {
+      "name": "avalon-cloud",
+      "trackedFiles": 40,
+      "textFilesScanned": 39,
+      "historicalBlobsScanned": 40,
+      "envExamples": 1
+    }
+  ]
+}

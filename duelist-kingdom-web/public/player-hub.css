@@ -1,0 +1,275 @@
+.player-hub {
+  scroll-margin-top: 5rem;
+  margin: 2rem 0;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.player-hub h2 {
+  font-size: 1.8rem;
+}
+.player-hub button {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--surface);
+  cursor: pointer;
+  font: inherit;
+  min-height: 44px;
+}
+.player-hub a {
+  color: var(--accent);
+}
+.player-hub h3 {
+  font-size: 1.2rem;
+  margin: 0.2rem 0 1rem;
+}
+.player-hub p {
+  font-size: 1rem;
+}
+.hub-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 1rem;
+  align-items: end;
+  margin: 1.2rem 0;
+}
+.hub-filters label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 1rem;
+}
+.hub-filters input,
+.hub-filters select,
+.hub-filters button {
+  width: 100%;
+  min-height: 44px;
+  font-size: 1rem;
+}
+.hub-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+}
+.hub-card {
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.hub-card .hub-balance {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0.2rem 0;
+}
+.hub-card dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.hub-card dt {
+  color: var(--muted);
+}
+.hub-card dd {
+  margin: 0;
+  font-weight: 600;
+}
+.hub-card .hub-cancelled {
+  color: var(--muted);
+  font-weight: 700;
+}
+.hub-description {
+  white-space: pre-wrap;
+}
+.hub-calendar-scroll {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.hub-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(95px, 1fr));
+  min-width: 665px;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.hub-day,
+.hub-weekday {
+  padding: 0.6rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.hub-day {
+  min-height: 85px;
+}
+.hub-day a {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin: 0.5rem 0;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.hub-weekday {
+  font-weight: 700;
+  background: var(--bg);
+}
+.hub-error {
+  color: var(--danger, #c33);
+}
+.player-space nav a span {
+  font-size: 0.875rem;
+}
+@media (max-width: 900px) {
+  .hub-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .player-hub {
+    padding: 1rem;
+  }
+  .player-hub .section-head {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+@media (max-width: 520px) {
+  .hub-filters {
+    grid-template-columns: 1fr;
+  }
+  .hub-card dl {
+    grid-template-columns: 1fr;
+  }
+  .player-hub {
+    padding: 0.85rem;
+  }
+}
+/* Unified agenda: same visual language as the full calendar, without changing the player dashboard. */
+#partnerCalendar {
+  border-radius: 22px;
+  border-color: var(--line);
+  padding: clamp(18px, 3vw, 32px);
+  background: linear-gradient(140deg, #668fa010, transparent 55%), var(--surface);
+}
+#partnerCalendar .section-head {
+  align-items: center;
+  gap: 20px;
+}
+#partnerCalendar .section-head h2 {
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.035em;
+}
+#partnerCalendar .section-head > a {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  text-decoration: none;
+}
+#partnerCalendar .hub-filters {
+  padding: 20px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#partnerCalendar .hub-filters label {
+  font-size: 14px;
+}
+#partnerCalendar .hub-filters input,
+#partnerCalendar .hub-filters select {
+  border-radius: 9px;
+  min-height: 46px;
+}
+#partnerCalendar .hub-filters button {
+  border-radius: 9px;
+  background: #173c50;
+  color: #fff;
+  border-color: #173c50;
+}
+#partnerCalendar .hub-calendar-scroll {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  scrollbar-color: #779bad transparent;
+}
+#partnerCalendar .hub-calendar {
+  border: 0;
+  gap: 1px;
+  background: var(--line);
+}
+#partnerCalendar .hub-day,
+#partnerCalendar .hub-weekday {
+  border: 0;
+  background: var(--surface);
+  padding: 12px;
+}
+#partnerCalendar .hub-weekday {
+  background: var(--bg);
+  color: var(--muted);
+  text-align: center;
+}
+#partnerCalendar .hub-day {
+  min-height: 120px;
+}
+#partnerCalendar .hub-day > strong {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+}
+#partnerCalendar .hub-day:has(a) {
+  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
+}
+#partnerCalendar .hub-day a {
+  border: 1px solid var(--line);
+  border-left: 3px solid #779bad;
+  border-radius: 6px;
+  padding: 7px 8px;
+  background: var(--surface);
+  text-decoration: none;
+}
+#partnerCalendar .hub-card {
+  padding: 24px;
+  border-radius: 16px;
+  border-top: 4px solid #779bad;
+  background: var(--surface);
+  box-shadow: 0 6px 22px #10263705;
+}
+#partnerCalendar .hub-card h3 {
+  font:
+    700 1.4rem/1.3 'DM Sans',
+    Arial,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+#partnerCalendar .hub-card > p:first-child {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 14px;
+}
+#partnerCalendar .hub-description {
+  color: var(--muted);
+}
+#partnerCalendar .hub-card > a {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+@media (max-width: 650px) {
+  #partnerCalendar .section-head {
+    align-items: start;
+    flex-direction: column;
+  }
+  #partnerCalendar .hub-filters {
+    padding: 16px;
+  }
+}

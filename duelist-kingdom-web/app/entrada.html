@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Avalon Tournament Store Manager · Bem-vindo a Avalon</title>
+    <script src="/theme.js"></script>
+    <link rel="icon" href="/avalon-favicon-20261220.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/ubw.css" />
+    <link rel="stylesheet" href="/kingdom.css" />
+    <link rel="stylesheet" href="/entry.css" />
+    <link rel="stylesheet" href="/game-worlds.css" />
+    <script src="/game-worlds.js"></script>
+    <link rel="stylesheet" href="/avalon.css" />
+    <link rel="stylesheet" href="/auth.css" />
+    <link rel="stylesheet" href="/extra-games.css" />
+    <link rel="stylesheet" href="/avalon-refined.css" />
+  </head>
+  <body class="avalon-refresh entry-body">
+    <header class="entry-header">
+      <a class="brand" href="/">
+        <img src="/avalon-logo-20261220.png" alt="" width="38" height="44" />
+        <span class="brand-words">
+          AVALON
+          <span>Tournament Store Manager</span>
+        </span>
+      </a>
+      <nav class="auth-header-actions" aria-label="Conta">
+        <a href="/calendario.html">Calendário de eventos</a>
+        <a href="/entrar" data-auth-login>Entrar</a>
+        <a href="/entrar?cadastro=1" data-auth-register>Criar conta</a>
+        <a href="/conta" data-auth-account hidden>Minha conta</a>
+      </nav>
+      <div class="theme-switch" aria-label="Aparência do site">
+        <button data-theme-choice="light">☼ Claro</button>
+        <button data-theme-choice="dark">☾ Escuro</button>
+      </div>
+    </header>
+    <main class="entry-main">
+      <div class="entry-star" aria-hidden="true">✦</div>
+      <p class="eyebrow">BEM-VINDO A AVALON</p>
+      <section id="roleStep">
+        <h1>
+          Toda comunidade tem seus protagonistas
+          <span>.</span>
+        </h1>
+        <p class="entry-lead">Como você quer entrar hoje?</p>
+        <div class="role-grid">
+          <button id="choosePlayer" class="role-card">
+            <span class="role-icon" aria-hidden="true">✦</span>
+            <small>PARA QUEM VIVE CADA DUELO</small>
+            <strong>Sou jogador</strong>
+            <span class="description">
+              Encontre suas mesas, acompanhe sua jornada e conquiste seu lugar no ranking.
+            </span>
+            <span class="action">Escolher meu jogo</span>
+          </button>
+          <a class="role-card" href="/lojas.html?mode=organizer">
+            <span class="role-icon" aria-hidden="true">♜</span>
+            <small>PARA QUEM REÚNE A COMUNIDADE</small>
+            <strong>Sou loja</strong>
+            <span class="description">
+              Prepare torneios, organize as rodadas e acompanhe os resultados da sua liga.
+            </span>
+            <span class="action">Gerenciar minha loja</span>
+          </a>
+          <a class="role-card independent-role" href="/organizador-independente">
+            <span class="role-icon" aria-hidden="true">♜</span>
+            <small>ORGANIZAÇÃO INDEPENDENTE</small>
+            <strong>Sou organizador</strong>
+            <span class="description">
+              Crie torneios e rankings próprios, sem vínculo com lojas e sem gerar
+              créditos.
+            </span>
+            <span class="action">Abrir minha organização</span>
+          </a>
+        </div>
+      </section>
+      <section id="gameStep" hidden>
+        <button id="backToRoles" class="entry-back">← Escolher outro perfil</button>
+        <h1 id="gameTitle" tabindex="-1">
+          Qual é o seu jogo
+          <span>?</span>
+        </h1>
+        <p class="entry-lead">Escolha sua comunidade. Sua temporada espera por você.</p>
+        <div class="entry-games">
+          <a href="/lojas.html?mode=player&amp;game=yugioh">
+            <img
+              class="chibi-emblem"
+              src="/chibi/yugioh-v2.webp"
+              width="140"
+              height="140"
+              alt=""
+              decoding="async"
+            />
+            <div>
+              <strong>Yu-Gi-Oh!</strong>
+              <small>O caminho até Rei dos Duelistas</small>
+            </div>
+            <b>↗</b>
+          </a>
+          <a href="/lojas.html?mode=player&amp;game=pokemon">
+            <img
+              class="chibi-emblem"
+              src="/chibi/pokemon-v3.svg"
+              width="140"
+              height="140"
+              alt=""
+              decoding="async"
+            />
+            <div>
+              <strong>Pokémon</strong>
+              <small>Sua jornada até Campeão da Liga</small>
+            </div>
+            <b>↗</b>
+          </a>
+          <a href="/lojas.html?mode=player&amp;game=onepiece">
+            <img
+              class="chibi-emblem"
+              src="/chibi/onepiece.webp"
+              width="140"
+              height="140"
+              alt=""
+              decoding="async"
+            />
+            <div>
+              <strong>One Piece</strong>
+              <small>Rumo ao título de Rei dos piratas</small>
+            </div>
+            <b>↗</b>
+          </a>
+          <a href="/lojas.html?mode=player&amp;game=lorcana">
+            <img
+              class="chibi-emblem"
+              src="/chibi/lorcana-v3.webp"
+              width="140"
+              height="140"
+              alt=""
+              decoding="async"
+            />
+            <div>
+              <strong>Lorcana</strong>
+              <small>Uma nova história em cada partida</small>
+            </div>
+            <b>↗</b>
+          </a>
+          <a href="/lojas.html?mode=player&amp;game=digimon">
+            <img
+              class="chibi-emblem"
+              src="/chibi/digimon.webp"
+              width="140"
+              height="140"
+              alt=""
+              decoding="async"
+            />
+            <div>
+              <strong>Digimon</strong>
+              <small>Evolua a cada torneio</small>
+            </div>
+            <b>↗</b>
+          </a>
+          <a href="/lojas.html?mode=player&amp;game=magic">
+            <img
+              class="chibi-emblem"
+              src="/games/magic.png"
+              width="140"
+              height="140"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <strong>Magic: The Gathering</strong>
+              <small>Seu próximo duelo começa na mesa</small>
+            </div>
+          </a>
+          <a href="/lojas.html?mode=player&amp;game=riftbound">
+            <img
+              class="chibi-emblem"
+              src="/games/riftbound.png"
+              width="140"
+              height="140"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <strong>Riftbound</strong>
+              <small>Sua lenda em cada confronto</small>
+            </div>
+          </a>
+          <a href="/lojas.html?mode=player&amp;game=gundam">
+            <img
+              class="chibi-emblem"
+              src="/games/gundam.png"
+              width="140"
+              height="140"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <strong>Gundam Card Game</strong>
+              <small>Estratégia para a próxima batalha</small>
+            </div>
+          </a>
+        </div>
+      </section>
+      <p class="entry-note">Oito jogos. Uma comunidade. Uma nova temporada.</p>
+    </main>
+    <footer class="entry-footer">
+      <span>AVALON TOURNAMENT STORE MANAGER</span>
+      <a href="/conta">Minha conta Avalon</a>
+      <span>Projeto independente · Sua escolha define a área de navegação.</span>
+    </footer>
+    <script src="/entry.js"></script>
+    <script type="module" src="/auth-nav.js"></script>
+  </body>
+</html>

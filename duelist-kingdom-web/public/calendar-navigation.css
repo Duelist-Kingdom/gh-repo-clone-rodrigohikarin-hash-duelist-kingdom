@@ -1,0 +1,23 @@
+/* Estrutura comum de navegação, preservando a identidade da agenda. */
+.calendar-workspace .account-sidebar {
+  --text:#eef6f8;--muted:#b8cdd6;--line:#395663;
+  color:var(--text);height:100dvh;
+}
+.calendar-workspace .account-sidebar .brand {color:#eef6f8;}
+.calendar-workspace .account-sidebar-brand {flex-shrink:0;}
+.calendar-workspace .account-sidebar nav {align-items:stretch;flex-wrap:nowrap;flex-shrink:0;}
+.calendar-workspace .account-topbar {background:var(--cal-surface);border-color:var(--cal-line);}
+.calendar-workspace .account-topbar > a {color:var(--cal-accent);border-color:var(--cal-line);}
+.calendar-workspace #accountMain:focus {outline:none;}
+.calendar-workspace .calendar-hero h1 {font-size:clamp(2.4rem,4.6vw,4.3rem);}
+@media (min-width:861px) and (max-width:1200px) {
+  .calendar-workspace #filters {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .calendar-workspace #filters button {grid-column:1/-1;}
+  .calendar-workspace .calendar-hero {grid-template-columns:1fr;}
+  .calendar-workspace .calendar-hero-art {display:none;}
+}
+@media (max-width:860px) {
+  .calendar-workspace > .account-topbar {position:sticky;top:0;padding:12px 16px;flex-direction:row;flex-wrap:nowrap;}
+  .calendar-workspace .account-sidebar {width:min(300px,85vw);}
+  .calendar-workspace #accountMenuClose {color:#eef6f8;background:#19343f;border-color:#395663;}
+}

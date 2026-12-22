@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR" data-player-forest="true" data-default-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Avalon Tournament Store Manager · Espaço do jogador</title>
+    <meta name="theme-color" content="#0f1f17" />
+    <script src="theme.js"></script>
+    <link rel="icon" href="/avalon-favicon-20261220.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ubw.css" />
+    <link rel="stylesheet" href="kingdom.css" />
+    <link rel="stylesheet" href="polish.css" />
+    <link rel="stylesheet" href="player.css" />
+    <link rel="stylesheet" href="/player-hub.css" />
+    <link rel="stylesheet" href="/calendar-actions.css" />
+    <link rel="stylesheet" href="/profile-media.css" />
+    <link rel="stylesheet" href="/match-history.css" />
+    <link rel="stylesheet" href="/game-worlds.css" />
+    <script src="/game-worlds.js"></script>
+    <link rel="stylesheet" href="/avalon.css" />
+    <link rel="stylesheet" href="/extra-games.css" />
+    <link rel="stylesheet" href="/ranking-visuals.css" />
+    <link rel="stylesheet" href="/player-performance.css" />
+    <link rel="stylesheet" href="/player-forest.css" />
+    <link rel="stylesheet" href="/avalon-refined.css" />
+    <link rel="stylesheet" href="/account-navigation.css" />
+    <link rel="stylesheet" href="/player-navigation.css" />
+  </head>
+  <body class="avalon-refresh player-space player-navigation">
+    <a class="account-skip" href="#accountMain">Ir para o conteúdo</a>
+    <aside class="account-sidebar" id="accountSidebar" aria-label="Menu do jogador">
+      <div class="account-sidebar-brand">
+      <a class="brand" href="/conta">
+        <img src="/avalon-logo-20261220.png" width="38" height="42" alt="" />
+        <span class="brand-words">
+          AVALON
+          <span>Tournament Store Manager</span>
+        </span>
+      </a>
+      <button id="accountMenuClose" type="button" aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="account-nav-caption">SEU ESPAÇO NO AVALON</p>
+      <nav aria-label="Navegação do jogador">
+        <p class="account-nav-group">Minha conta</p>
+        <a href="/conta">Minha conta</a>
+        <a href="/conta#linkAccount">Vincular jogador</a>
+        <p class="account-nav-group">Área do Jogador</p>
+        <a href="#journey" data-account-overview aria-current="page">Minha jornada</a>
+        <a href="#performance">Meu desempenho</a>
+        <a href="#partnerArea">Minhas lojas e créditos</a>
+        <a href="#profile">Perfil e fotos</a>
+        <a href="#playerTournaments">Torneios e mesas</a>
+        <a href="#playerRanking">Ranking mensal</a>
+        <a href="#matchHistory">Histórico de confrontos</a>
+        <p class="account-nav-group">Comunidade</p>
+        <a href="#partnerCalendar">Calendário unificado</a>
+        <a href="/calendario">Calendário de eventos</a>
+        <a href="/inicio">Início</a>
+        <p class="account-nav-group">Organização</p>
+        <a href="/lojas.html?mode=organizer">Gerenciar lojas</a>
+        <a href="/organizador-independente">Organizador independente</a>
+        <a href="/conectar-windows">Computadores autorizados</a>
+      </nav>
+    </aside>
+    <button class="account-menu-backdrop" id="accountMenuBackdrop" type="button" aria-label="Fechar menu" tabindex="-1" hidden></button>
+    <div class="shell">
+      <header class="account-topbar">
+        <button id="accountMenuToggle" type="button" aria-controls="accountSidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button>
+        <span>
+          Jogador
+          <span class="muted">/ Sua temporada</span>
+        </span>
+        <div>
+          <a href="/conta" class="player-account-link">Minha conta</a>
+          <div class="theme-switch" aria-label="Aparência do site">
+            <button data-theme-choice="light">☼ Claro</button>
+            <button data-theme-choice="dark">☾ Escuro</button>
+          </div>
+        </div>
+      </header>
+      <div class="game-tabs" data-menu-background role="tablist" aria-label="Modalidade do torneio"></div>
+      <main id="accountMain" tabindex="-1">
+        <section id="journey">
+          <div class="eyebrow">SEU PRÓXIMO CAPÍTULO COMEÇA AQUI</div>
+          <h1>
+            Espaço do jogador
+            <span>.</span>
+          </h1>
+          <p>
+            Seus créditos, rankings e próximos eventos das lojas parceiras em um só lugar.
+          </p>
+          <section
+            id="profile"
+            class="profile-media"
+            data-player-profile
+            aria-label="Foto e capa do jogador"
+          ></section>
+          <script type="module" src="/profile-media.js"></script>
+          <section
+            id="performance"
+            class="player-hub performance"
+            aria-labelledby="performanceTitle"
+          >
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">CADA TORNEIO, UM APRENDIZADO</div>
+                <h2 id="performanceTitle">Meu desempenho</h2>
+              </div>
+              <span class="perf-private">Pessoal e privado</span>
+            </div>
+            <p>
+              Entenda seus resultados e registre o que funcionou. Os números vêm dos
+              torneios encerrados vinculados à sua conta Avalon.
+            </p>
+            <form id="perfFilters" class="hub-filters">
+              <label>
+                De
+                <input id="perfFrom" type="month" min="2020-01" max="2099-12" required />
+              </label>
+              <label>
+                Até
+                <input id="perfTo" type="month" min="2020-01" max="2099-12" required />
+              </label>
+              <label>
+                Jogo
+                <select id="perfGame"></select>
+              </label>
+              <button type="submit">Consultar desempenho</button>
+            </form>
+            <p id="perfStatus" role="status" aria-live="polite"></p>
+            <div id="perfContent" hidden>
+              <label class="perf-source">
+                Loja ou organização
+                <select id="perfSource">
+                  <option value="">Todas as minhas participações</option>
+                </select>
+              </label>
+              <div id="perfMetrics" class="perf-metrics"></div>
+              <p class="muted">
+                Taxa de vitória = vitórias ÷ partidas disputadas. Inclui suíço e Top Cut.
+                Byes ficam separados; derrotas duplas contam nas partidas e aparecem à
+                parte. Pontos do suíço seguem as regras existentes do jogo. A colocação
+                considera a classificação do suíço e o Top Cut, quando houver. Empates e
+                eliminados na mesma fase aparecem em faixas. O Top 4 conta somente quando
+                toda a faixa está entre os quatro primeiros. Registros incompletos não
+                confirmam colocação.
+              </p>
+              <div class="perf-columns">
+                <article class="perf-panel">
+                  <h3>Evolução por mês</h3>
+                  <p class="muted">
+                    Sua taxa de vitória nas partidas disputadas, mês a mês.
+                  </p>
+                  <div id="perfTrend"></div>
+                </article>
+                <article class="perf-panel">
+                  <h3>Meus decks em torneios</h3>
+                  <p class="muted">
+                    Decks informados por você; resultados registrados pela organização.
+                    Amostras pequenas não indicam superioridade de um deck.
+                  </p>
+                  <div id="perfDecks"></div>
+                </article>
+              </div>
+              <article class="perf-panel perf-goals" aria-labelledby="perfGoalsTitle">
+                <div class="section-head">
+                  <div>
+                    <div class="eyebrow">UM PASSO DE CADA VEZ</div>
+                    <h3 id="perfGoalsTitle">Minhas metas</h3>
+                  </div>
+                  <span class="perf-private">Só você pode editar</span>
+                </div>
+                <p class="muted">
+                  O progresso considera o jogo, as lojas e o período consultados. Seus
+                  alvos são salvos por jogo e acompanham sua conta.
+                </p>
+                <div id="perfGoalsProgress" class="perf-goal-cards"></div>
+                <details>
+                  <summary>Ajustar minhas metas</summary>
+                  <form id="perfGoalsForm" class="perf-goal-form">
+                    <label>
+                      Torneios no Top 4
+                      <input
+                        id="perfTop4Target"
+                        type="number"
+                        min="1"
+                        max="1000"
+                        step="1"
+                        required
+                      />
+                    </label>
+                    <label>
+                      Taxa de vitória desejada (%)
+                      <input
+                        id="perfRateTarget"
+                        type="number"
+                        min="1"
+                        max="100"
+                        step="1"
+                        required
+                      />
+                    </label>
+                    <button id="perfSaveGoals" type="submit">Salvar minhas metas</button>
+                  </form>
+                </details>
+                <p id="perfGoalsStatus" role="status" aria-live="polite"></p>
+              </article>
+              <article class="perf-quality">
+                <h3>Minha base de dados</h3>
+                <p id="perfQuality"></p>
+                <p>
+                  Use o mesmo nome para o mesmo deck e anote seu aprendizado após cada
+                  evento. Se um torneio não aparecer, peça à loja que confira o vínculo da
+                  sua conta em
+                  <a href="/conta">Minha conta</a>
+                  . Nenhum vínculo é feito apenas pelo nome do jogador.
+                </p>
+              </article>
+              <div class="section-head">
+                <h3>Diário de torneios</h3>
+                <span id="perfCount"></span>
+              </div>
+              <p class="muted">
+                Somente você pode consultar e editar suas anotações. Elas não alteram
+                resultados oficiais, rankings ou créditos. Para corrigir um placar, fale
+                com a organização.
+              </p>
+              <div id="perfEvents"></div>
+              <div class="perf-pagination">
+                <button id="perfPrev" type="button">Anterior</button>
+                <span id="perfPage" aria-live="polite"></span>
+                <button id="perfNext" type="button">Próxima</button>
+              </div>
+            </div>
+          </section>
+          <section id="partnerArea" class="player-hub" aria-labelledby="partnerTitle">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">SUA CONTA NAS LOJAS PARCEIRAS</div>
+                <h2 id="partnerTitle">Minhas lojas</h2>
+              </div>
+              <button id="hubRefresh" type="button">Atualizar minha área</button>
+            </div>
+            <p>
+              Consulte os créditos vinculados à sua conta e sua posição no ranking mensal
+              de cada loja. Os saldos são individuais e válidos na loja indicada.
+            </p>
+            <form id="hubForm" class="hub-filters">
+              <label>
+                Mês do ranking
+                <input id="hubMonth" type="month" required />
+              </label>
+              <label>
+                Jogo do ranking
+                <select id="hubGame"></select>
+              </label>
+              <label>
+                Loja
+                <select id="hubStore">
+                  <option value="">Todas as minhas lojas</option>
+                </select>
+              </label>
+              <button type="submit">Consultar</button>
+            </form>
+            <p id="hubStatus" role="status" aria-live="polite"></p>
+            <p id="hubSignIn" hidden>
+              <a href="/entrar?returnTo=%2Fjogador" target="_top">
+                Entrar para ver meus créditos e rankings
+              </a>
+            </p>
+            <div id="hubStores" class="hub-cards"></div>
+            <p class="muted">
+              Créditos e pontos de fidelidade são diferentes da pontuação competitiva. Se
+              um saldo ou resultado estiver ausente, peça à loja para conferir o vínculo
+              com sua conta. IDs digitados na consulta de jornada não alteram esta área.
+            </p>
+          </section>
+          <section
+            id="partnerCalendar"
+            class="player-hub"
+            aria-labelledby="hubCalendarTitle"
+          >
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">PROGRAME SEUS PRÓXIMOS JOGOS</div>
+                <h2 id="hubCalendarTitle">Calendário unificado</h2>
+              </div>
+              <a href="/calendario">Abrir agenda completa</a>
+            </div>
+            <p>
+              Torneios e eventos publicados pelas lojas parceiras. Horários de Brasília.
+            </p>
+            <form id="hubAgendaForm" class="hub-filters">
+              <label>
+                Mês
+                <input id="hubAgendaMonth" type="month" required />
+              </label>
+              <label>
+                Loja
+                <select id="hubAgendaStore">
+                  <option value="">Todas as lojas</option>
+                </select>
+              </label>
+              <label>
+                Jogo
+                <select id="hubAgendaGame">
+                  <option value="">Todos os jogos</option>
+                </select>
+              </label>
+              <button type="submit">Filtrar agenda</button>
+            </form>
+            <p id="hubAgendaStatus" role="status" aria-live="polite"></p>
+            <div
+              class="hub-calendar-scroll"
+              tabindex="0"
+              aria-label="Calendário mensal, role horizontalmente em telas pequenas"
+            >
+              <div id="hubCalendar" class="hub-calendar"></div>
+            </div>
+            <div id="hubAgenda" class="hub-cards"></div>
+          </section>
+          <form id="journeyForm" class="panel monthly-controls">
+            <label>
+              Seu ID do ranking
+              <input
+                id="journeyId"
+                maxlength="40"
+                pattern="[A-Za-z0-9_-]+"
+                placeholder="Ex.: ARENA-001"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              Mês da temporada
+              <input id="journeyMonth" type="month" required />
+            </label>
+            <button class="primary" type="submit">Consultar jornada</button>
+          </form>
+          <p id="playerStatus" role="status">Carregando a temporada…</p>
+          <div id="personalSummary"></div>
+        </section>
+        <section id="playerTournaments">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">ENCONTRE SEU PRÓXIMO DUELO</div>
+              <h2>Torneios e mesas</h2>
+            </div>
+            <button class="secondary" id="playerRefresh">Atualizar dados</button>
+          </div>
+          <div class="panel player-filters">
+            <label>
+              Buscar torneio
+              <input id="playerSearch" placeholder="Nome ou local" />
+            </label>
+            <label>
+              Situação
+              <select id="playerFilter">
+                <option value="all">Todos os torneios</option>
+                <option value="mine">Somente meus torneios</option>
+                <option value="open">Inscrições abertas</option>
+                <option value="live">Em andamento</option>
+                <option value="done">Encerrados</option>
+              </select>
+            </label>
+          </div>
+          <div id="playerEvents"></div>
+        </section>
+        <section id="matchHistory" class="match-history" data-match-history>
+          <div class="eyebrow">CADA ENCONTRO CONTA</div>
+          <h2>Histórico de confrontos</h2>
+          <p>
+            Veja quantas vezes dois jogadores se enfrentaram e quem venceu mais. A
+            consulta inclui resultados salvos de todos os meses do jogo selecionado.
+          </p>
+          <fieldset class="history-filters" data-history-filters>
+            <legend>Comparar jogadores</legend>
+            <label>
+              Jogador
+              <select data-history-player>
+                <option value="">Carregando jogadores…</option>
+              </select>
+            </label>
+            <label>
+              Adversário
+              <select data-history-opponent disabled>
+                <option value="">Todos os adversários</option>
+              </select>
+            </label>
+            <button type="button" data-history-refresh>Atualizar histórico</button>
+          </fieldset>
+          <p data-history-status role="status" aria-live="polite"></p>
+          <div data-history-summary aria-live="polite"></div>
+          <div data-history-opponents></div>
+          <div data-history-matches></div>
+          <div class="history-pagination" data-history-pagination hidden>
+            <button type="button" data-history-prev>Anterior</button>
+            <span data-history-page></span>
+            <button type="button" data-history-next>Próxima</button>
+          </div>
+          <p>
+            Byes e mesas pendentes não contam como confrontos. Derrotas duplas ficam
+            separadas dos empates. O ID do ranking une o histórico entre torneios; sem ID,
+            o registro é específico daquele torneio. Correções feitas pela organização são
+            refletidas na consulta.
+          </p>
+        </section>
+        <section id="playerRanking">
+          <div class="eyebrow">A COMUNIDADE EM CADA POSIÇÃO</div>
+          <h2>Ranking mensal</h2>
+          <p>
+            Resultados dos torneios encerrados no mês escolhido. Seu ID fica destacado na
+            tabela.
+          </p>
+          <div id="playerRankTable"></div>
+        </section>
+        <footer>
+          <span>◈ AVALON TOURNAMENT STORE MANAGER</span>
+          <span>
+            Área de consulta · inscrições e correções de resultados são feitas pelo
+            organizador.
+          </span>
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/account-navigation.js"></script>
+    <script type="module" src="player.js"></script>
+    <script type="module" src="/player-hub.js"></script>
+    <script type="module" src="/match-history.js"></script>
+    <script type="module" src="/player-performance.js"></script>
+  </body>
+</html>

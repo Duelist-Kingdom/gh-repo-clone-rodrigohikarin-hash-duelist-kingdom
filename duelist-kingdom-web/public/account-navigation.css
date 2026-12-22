@@ -1,0 +1,91 @@
+.account-workspace {--account-nav-width: 260px;}
+.account-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  width: var(--account-nav-width);
+  padding: 26px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #10242f;
+  border-right: 1px solid var(--line);
+  box-shadow: 12px 0 35px #02141b14;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.account-sidebar .brand {padding: 0 8px;gap: 12px;font-size: 19px;letter-spacing: .12em;}
+.account-sidebar-brand {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+#accountMenuClose {display:none;}
+.account-nav-caption {font-size: 12px;letter-spacing: .1em;color: var(--muted);padding-inline: 10px;margin: 4px 0 8px;}
+.account-sidebar nav {display: flex;flex-direction: column;gap: 5px;}
+.account-nav-group {color: var(--muted);font-size: 14px;font-weight: 600;margin: 18px 12px 6px;}
+.account-sidebar nav a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: background .16s ease, border-color .16s ease;
+}
+.account-sidebar nav a:hover {background: #203e4b;border-color: #42616e;}
+.account-sidebar nav a[aria-current] {
+  background: #e7c77916;
+  border-color: #e7c77955;
+  box-shadow: inset 3px 0 0 #e7c779;
+  color: #f2db9f;
+  font-weight: 700;
+}
+.account-sidebar-footer {margin-top: auto;padding-top: 22px;}
+.account-sidebar-footer button {width: 100%;text-align: left;padding-inline: 14px;background: transparent;border-color: var(--line);color: var(--muted);}
+.account-topbar {
+  margin-left: var(--account-nav-width);
+  min-height: 82px;
+  padding: 18px clamp(20px, 3vw, 44px);
+  font-size: 14px;
+  background: #10242fe8;
+  backdrop-filter: blur(14px);
+}
+.account-topbar-separator {color: #6e8c99;padding-inline: 12px;}
+.account-topbar > a {font-size: 14px;font-weight: 650;text-decoration: none;padding: 9px 14px;border: 1px solid #e7c77966;border-radius: 12px;}
+.account-workspace main {
+  width: calc(100% - var(--account-nav-width));
+  max-width: 1440px;
+  margin: 0 0 0 var(--account-nav-width);
+  padding: 36px clamp(20px, 3vw, 44px) 56px;
+  min-width: 0;
+}
+.account-workspace main > section,
+.account-workspace main .panel {scroll-margin-top: 24px;}
+.account-workspace #identity {overflow-wrap: anywhere;}
+.account-workspace footer {margin-left: var(--account-nav-width);padding: 24px clamp(20px, 3vw, 44px);}
+#accountMenuToggle {display: none;}
+.account-menu-backdrop {display: none;}
+.account-skip {position: fixed;left: 16px;top: -100px;z-index: 80;padding: 12px 18px;background: #f2db9f;color: #10242f;border-radius: 10px;}
+.account-skip:focus {top: 12px;}
+@media (min-width: 861px) and (max-width: 1200px) {
+  .account-workspace .filters {grid-template-columns: 1fr 1fr;}
+  .account-workspace .two-columns,.account-workspace .cards {grid-template-columns: 1fr;}
+}
+@media (max-width: 860px) {
+  .account-sidebar {width: min(300px, 85vw);transform: translateX(-105%);transition: transform .2s ease;visibility: hidden;}
+  .account-workspace.account-menu-open .account-sidebar {transform: translateX(0);visibility: visible;}
+  .account-workspace.account-menu-open {overflow: hidden;}
+  .account-workspace.account-menu-open .account-menu-backdrop {display: block;position: fixed;inset: 0;z-index: 40;border: 0;border-radius: 0;background: #020b13a8;padding: 0;width: 100%;height: 100dvh;}
+  .account-topbar {position: sticky;top: 0;z-index: 30;margin-left: 0;padding: 12px 16px;min-height: 72px;gap: 10px;}
+  .account-topbar > span {display: none;}
+  #accountMenuToggle {display: inline-flex;align-items: center;gap: 10px;padding: 9px 14px;background: var(--surface);color: var(--text);border-color: var(--line);}
+  #accountMenuClose {display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;padding:8px;color:var(--text);background:var(--surface);border-color:var(--line);}
+  .account-sidebar .brand {padding:0;}
+  .account-workspace main {width: 100%;margin-left: 0;padding: 28px 16px 36px;}
+  .account-workspace footer {margin-left: 0;padding: 24px 16px;}
+  .account-workspace main > section,.account-workspace main .panel {scroll-margin-top: 95px;}
+  .account-workspace .two-columns,.account-workspace .cards {grid-template-columns: 1fr;}
+}
+@media (prefers-reduced-motion: no-preference) {html:has(.account-workspace) {scroll-behavior: smooth;}}
+@media (prefers-reduced-motion: reduce) {.account-sidebar,.account-sidebar nav a {transition: none;}}

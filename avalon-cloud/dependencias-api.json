@@ -1,0 +1,8 @@
+{
+  "runtime": "Node.js 24",
+  "dependencies": {
+    "@libsql/client": "0.17.4"
+  },
+  "mount": "Next.js App Router",
+  "protocol": 1
+}

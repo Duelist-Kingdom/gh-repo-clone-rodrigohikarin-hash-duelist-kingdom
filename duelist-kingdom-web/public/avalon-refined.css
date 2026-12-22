@@ -1,0 +1,174 @@
+/* Acabamento visual compartilhado. As paletas dos jogos e verde floresta continuam próprias. */
+.avalon-refresh {
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(ellipse at 90% 0%, #54c8e610, transparent 42%),
+    radial-gradient(ellipse at 5% 25%, #e7c7790b, transparent 45%);
+}
+.avalon-refresh.account-page {
+  --bg: #10242f;
+  --surface: #19343f;
+  --text: #eef6f8;
+  --muted: #b8cdd6;
+  --line: #395663;
+  --accent: #edd08d;
+  --accent-ink: #10242f;
+}
+.avalon-refresh > header {
+  border-top: 2px solid #d6b66d;
+  box-shadow: 0 8px 30px #061b2610;
+}
+.avalon-refresh .brand > img,
+.avalon-refresh .brand .sigil,
+.avalon-refresh .brand .sigil img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 13px;
+}
+.avalon-refresh .brand > img {
+  border: 1px solid #d6b66d66;
+  box-shadow: 0 4px 16px #03141c1f;
+}
+.avalon-refresh :where(button, input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  border-radius: 12px;
+}
+.avalon-refresh :where(button, select, input:not([type='checkbox']):not([type='radio'])) {
+  min-height: 44px;
+}
+.avalon-refresh :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--accent, #60d6e8);
+  outline-offset: 4px;
+}
+.avalon-refresh :where(.panel, .auth-card, .card, .player-hub, .performance) {
+  border-radius: 22px;
+  box-shadow: 0 12px 38px #061b2610;
+}
+.avalon-refresh .auth-card {
+  border-top: 3px solid #e7c779;
+  box-shadow: 0 24px 64px #020f193b;
+}
+.avalon-refresh.account-page .intro h1 {
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+.avalon-refresh.account-page button.primary {
+  background: linear-gradient(115deg, #f2db9f, #d8b366);
+  color: #10242f;
+  border-color: #e7c779;
+  font-weight: 750;
+  box-shadow: 0 5px 20px #e7c77912;
+}
+.avalon-refresh header nav a {
+  text-underline-offset: 6px;
+}
+.avalon-refresh header nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.entry-body.avalon-refresh .entry-main {
+  width: min(100%, 1240px);
+  padding-top: 48px;
+}
+.entry-body.avalon-refresh .entry-star {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--accent-border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 8px 26px #061b2610;
+  margin-bottom: 12px;
+}
+.entry-body.avalon-refresh h1 {
+  font: 750 clamp(2.3rem, 5vw, 4.5rem)/1.04 'DM Sans', 'Segoe UI', Arial, sans-serif;
+  letter-spacing: -0.05em;
+  max-width: 20ch;
+  margin-block: 24px;
+}
+.entry-body.avalon-refresh .entry-lead {
+  font-size: 18px;
+}
+.entry-body.avalon-refresh .role-grid {
+  gap: 24px;
+  margin-top: 40px;
+}
+.entry-body.avalon-refresh .role-card {
+  --role-trim: #459ab5;
+  border-top: 4px solid var(--role-trim);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 12px 34px #061b2612;
+  background: linear-gradient(145deg, #79cfe10b, transparent 65%), var(--surface);
+}
+.entry-body.avalon-refresh .role-card[href*='lojas'] {
+  --role-trim: #bc9349;
+}
+.entry-body.avalon-refresh .independent-role {
+  --role-trim: #b77551;
+}
+.entry-body.avalon-refresh .role-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 44px #061b2624;
+  border-color: var(--role-trim);
+}
+.entry-body.avalon-refresh .role-card strong {
+  font: 750 clamp(1.65rem, 2.7vw, 2rem)/1.15 'DM Sans', 'Segoe UI', Arial, sans-serif;
+  letter-spacing: -0.04em;
+}
+.entry-body.avalon-refresh .role-card .description {
+  font-size: 16px;
+  line-height: 1.7;
+}
+.entry-body.avalon-refresh .role-card small,
+.entry-body.avalon-refresh .role-card .action {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.entry-body.avalon-refresh .role-card .action {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-weight: 750;
+}
+.calendar-page.avalon-refresh .calendar-hero {
+  border: 1px solid #d6b66d66;
+  background: radial-gradient(ellipse at 95% 10%, #328ba66b, transparent 60%),
+    linear-gradient(120deg, #0e2432, #183b4a);
+  box-shadow: 0 24px 55px #0c24371c;
+}
+.calendar-page.avalon-refresh .calendar-hero .eyebrow {
+  color: #c8e8ed;
+  font-size: 14px;
+}
+.calendar-page.avalon-refresh .hero-agenda-link,
+.calendar-page.avalon-refresh .calendar-publish {
+  box-shadow: 0 5px 18px #061b261f;
+  border-radius: 12px;
+}
+.calendar-page.avalon-refresh .calendar-explorer {
+  box-shadow: 0 14px 40px #1026370d;
+  border-top: 3px solid var(--cal-accent);
+}
+.calendar-page.avalon-refresh .calendar-day:has(a) {
+  box-shadow: inset 0 3px 0 var(--cal-accent);
+}
+@media (max-width: 600px) {
+  .avalon-refresh .brand > img,
+  .avalon-refresh .brand .sigil,
+  .avalon-refresh .brand .sigil img {
+    width: 44px;
+    height: 44px;
+  }
+  .entry-body.avalon-refresh .entry-main {
+    padding: 28px 18px 36px;
+  }
+  .entry-body.avalon-refresh .role-grid {gap: 18px;}
+  .entry-body.avalon-refresh .role-card {padding: 24px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .avalon-refresh *, .avalon-refresh *::before, .avalon-refresh *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

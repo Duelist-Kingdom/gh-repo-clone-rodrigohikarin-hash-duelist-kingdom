@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Recuperar acesso · Avalon</title>
+    <link rel="icon" href="/avalon-favicon-20261220.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="/avalon-account.css" />
+    <link rel="stylesheet" href="/password-recovery.css" />
+    <link rel="stylesheet" href="/avalon-refined.css" />
+  </head>
+  <body class="avalon-refresh account-page">
+    <header>
+      <a class="brand" href="/entrar">AVALON</a>
+      <span>Recuperação da conta</span>
+    </header>
+    <main class="login-layout recovery-layout">
+      <section class="intro">
+        <p class="eyebrow">VOLTE PARA SUA JORNADA</p>
+        <h1>
+          Recupere
+          <br />
+          seu acesso.
+        </h1>
+        <p>
+          Escolha uma nova senha mantendo seus torneios, vínculos e histórico na mesma
+          conta Avalon.
+        </p>
+        <div class="intro-note">O Avalon nunca envia sua senha antiga por e-mail.</div>
+        <a href="/entrar">Voltar para a entrada</a>
+      </section>
+      <section class="auth-card" aria-labelledby="recoveryTitle">
+        <div id="requestArea">
+          <h2 id="recoveryTitle">Esqueci minha senha</h2>
+          <p>
+            Informe o e-mail usado no cadastro. Enviaremos um link válido por 15 minutos
+            para você escolher uma nova senha.
+          </p>
+          <form id="recoveryForm">
+            <label>
+              E-mail da conta
+              <input
+                name="email"
+                type="email"
+                maxlength="320"
+                autocomplete="email"
+                required
+              />
+            </label>
+            <button class="primary" type="submit" disabled>
+              Enviar link de recuperação
+            </button>
+          </form>
+          <p class="muted">
+            Não recebeu? Confira a caixa de spam e se digitou o e-mail correto. Você
+            poderá solicitar outro link após um minuto.
+          </p>
+        </div>
+        <div id="resetArea" hidden>
+          <h2>Criar nova senha</h2>
+          <p>
+            Use uma senha que você não utiliza em outros sites. Após a troca, será
+            necessário entrar novamente nos seus dispositivos.
+          </p>
+          <form id="resetForm">
+            <label>
+              Nova senha · de 12 a 128 caracteres
+              <input
+                name="newPassword"
+                type="password"
+                minlength="12"
+                maxlength="128"
+                autocomplete="new-password"
+                required
+              />
+            </label>
+            <label>
+              Confirmar nova senha
+              <input
+                name="confirmation"
+                type="password"
+                minlength="12"
+                maxlength="128"
+                autocomplete="new-password"
+                required
+              />
+            </label>
+            <button class="primary" type="submit" disabled>Salvar nova senha</button>
+          </form>
+        </div>
+        <p id="recoveryStatus" role="status" aria-live="polite">
+          Conferindo a disponibilidade…
+        </p>
+        <p id="recoveryUnavailable" class="recovery-notice" hidden>
+          O envio de recuperação ainda não foi ativado pela administração do Avalon. Se
+          sua conta já está vinculada ao Google, você pode voltar e usar Entrar com
+          Google.
+        </p>
+        <a id="newRecovery" href="/recuperar-senha" hidden>Solicitar outro link</a>
+        <p><a href="/entrar">Entrar no Avalon</a></p>
+      </section>
+    </main>
+    <footer><a href="/privacidade.html">Aviso de privacidade</a></footer>
+    <script type="module" src="/password-recovery.js"></script>
+  </body>
+</html>

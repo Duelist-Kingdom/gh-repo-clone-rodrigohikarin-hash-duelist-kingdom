@@ -1,0 +1,315 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Avalon Connection API",
+    "version": "1.1.0",
+    "description": "Sincronização por loja compatível com Avalon Windows 2.18. Publicação no domínio alvo ainda pendente."
+  },
+  "paths": {
+    "/api/sync": {
+      "get": {
+        "operationId": "receiveStore",
+        "summary": "Receber dados e revisão da loja autorizada",
+        "security": [
+          {
+            "DeviceKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Formato inválido"
+          },
+          "401": {
+            "description": "Chave ausente ou malformada"
+          },
+          "403": {
+            "description": "Chave revogada ou loja suspensa"
+          },
+          "409": {
+            "description": "Conflito de revisão ou histórico"
+          },
+          "413": {
+            "description": "Limite excedido"
+          },
+          "415": {
+            "description": "Content-Type inválido"
+          },
+          "503": {
+            "description": "Serviço indisponível"
+          }
+        }
+      },
+      "put": {
+        "operationId": "sendStore",
+        "summary": "Enviar snapshot completo com controle de revisão",
+        "security": [
+          {
+            "DeviceKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Upload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Resposta JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Formato inválido"
+          },
+          "401": {
+            "description": "Chave ausente ou malformada"
+          },
+          "403": {
+            "description": "Chave revogada ou loja suspensa"
+          },
+          "409": {
+            "description": "Conflito de revisão ou histórico"
+          },
+          "413": {
+            "description": "Limite excedido"
+          },
+          "415": {
+            "description": "Content-Type inválido"
+          },
+          "503": {
+            "description": "Serviço indisponível"
+          }
+        }
+      }
+    },
+    "/api/sync/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Versão do protocolo e configuração presente, sem consulta ao banco",
+        "responses": {
+          "200": {
+            "description": "Resposta JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Resposta JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "DeviceKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Chave por loja no formato av_ seguido de 64 caracteres hexadecimais"
+      }
+    },
+    "schemas": {
+      "Upload": {
+        "type": "object",
+        "required": [
+          "expectedRevision",
+          "requestId",
+          "snapshot"
+        ],
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/Snapshot"
+          }
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "required": [
+          "version",
+          "profile",
+          "tables"
+        ],
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "profile": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "additionalProperties": true
+          },
+          "tables": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tournaments",
+              "shop_products",
+              "shop_wallets",
+              "shop_movements",
+              "registrations",
+              "loyalty_ledger",
+              "store_records",
+              "desktop_allocation_settings",
+              "desktop_prize_awards",
+              "desktop_player_wallets",
+              "desktop_catalog_links"
+            ],
+            "properties": {
+              "tournaments": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato tournaments, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              },
+              "shop_products": {
+                "type": "array",
+                "maxItems": 1000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato shop_products, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              },
+              "shop_wallets": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato shop_wallets, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              },
+              "shop_movements": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato shop_movements, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              },
+              "registrations": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato registrations, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              },
+              "loyalty_ledger": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato loyalty_ledger, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              },
+              "store_records": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato store_records, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              },
+              "desktop_allocation_settings": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato desktop_allocation_settings, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              },
+              "desktop_prize_awards": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato desktop_prize_awards, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              },
+              "desktop_player_wallets": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato desktop_player_wallets, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              },
+              "desktop_catalog_links": {
+                "type": "array",
+                "maxItems": 20000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Linhas do contrato desktop_catalog_links, sem coluna store ou owner_id. Use o snapshot produzido pelo aplicativo."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

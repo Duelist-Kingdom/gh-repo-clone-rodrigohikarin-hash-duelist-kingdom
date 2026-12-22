@@ -1,0 +1,32 @@
+/* Menu comum do Avalon, independente das permissões e operações das lojas. */
+.stores-workspace .account-sidebar {
+  --text:#eef6f8;--muted:#b8cdd6;--line:#395663;
+  color:var(--text);height:100dvh;
+}
+.stores-workspace .account-sidebar .brand {color:#eef6f8;}
+.stores-workspace .account-sidebar .brand-words {font-size:19px;letter-spacing:.12em;}
+.stores-workspace .account-sidebar .brand-words > span {font-size:11px;letter-spacing:0;}
+.stores-workspace .account-sidebar-brand,.stores-workspace .account-sidebar nav {flex-shrink:0;}
+.stores-workspace .account-sidebar nav {overflow:visible;flex-wrap:nowrap;margin:0;padding:0;}
+.stores-workspace .account-topbar {height:auto;min-height:82px;padding:16px clamp(16px,3vw,44px);background:var(--surface);border-top:2px solid #d6b66d;gap:12px;}
+.stores-workspace .account-topbar > div {gap:12px;}
+.stores-workspace .stores-account-link {padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:14px;font-weight:650;color:var(--ink);}
+.stores-workspace .theme-switch button {font-size:14px;min-height:44px;}
+.stores-workspace .store-cards {grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));}
+.stores-workspace .store-heading {flex-wrap:wrap;}
+.stores-workspace main footer {margin-left:0;padding-inline:0;}
+.stores-workspace #accountMain:focus {outline:none;}
+@media (min-width:861px) and (max-width:1200px) {
+  .stores-workspace .rule-grid {grid-template-columns:1fr;}
+}
+@media (max-width:860px) {
+  body.stores-workspace > .account-sidebar {position:fixed;width:min(300px,85vw);}
+  body.stores-workspace .account-topbar {position:sticky;top:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:12px 16px;}
+  body.stores-workspace .account-topbar > div {display:contents;}
+  .stores-workspace .stores-account-link {justify-self:end;}
+  .stores-workspace #accountMenuClose {color:#eef6f8;background:#19343f;border-color:#395663;}
+}
+@media (max-width:600px) {
+  body.stores-workspace .account-topbar {grid-template-columns:auto 1fr;gap:8px;}
+  .stores-workspace .theme-switch {grid-column:1/-1;justify-content:flex-end;}
+}
