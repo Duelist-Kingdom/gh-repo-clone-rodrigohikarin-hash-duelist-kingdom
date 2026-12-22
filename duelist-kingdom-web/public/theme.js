@@ -16,9 +16,26 @@
       button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
     });
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#161321' : '#e9f0f2';
+    if (meta)
+      meta.content =
+        document.documentElement.dataset.playerForest === 'true'
+          ? theme === 'dark'
+            ? '#0f1f17'
+            : '#edf5ee'
+          : theme === 'dark'
+            ? '#161321'
+            : '#e9f0f2';
   }
-  apply(manual ? saved : media.matches ? 'dark' : 'light');
+  const preferred = document.documentElement.dataset.defaultTheme;
+  apply(
+    manual
+      ? saved
+      : ['light', 'dark'].includes(preferred)
+        ? preferred
+        : media.matches
+          ? 'dark'
+          : 'light',
+  );
   document.addEventListener('DOMContentLoaded', () => {
     apply(document.documentElement.dataset.theme);
     document.querySelectorAll('[data-theme-choice]').forEach((button) => {
@@ -33,6 +50,7 @@
     });
   });
   media.addEventListener('change', (event) => {
-    if (!manual) apply(event.matches ? 'dark' : 'light');
+    if (!manual && !['light', 'dark'].includes(preferred))
+      apply(event.matches ? 'dark' : 'light');
   });
 })();

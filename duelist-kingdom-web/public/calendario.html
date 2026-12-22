@@ -5,75 +5,209 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Calendário das lojas · Avalon</title>
     <script src="/theme.js"></script>
-    <link rel="icon" href="/avalon-icon.svg" />
+    <link rel="icon" href="/avalon-favicon-20261220.png" type="image/png" sizes="64x64" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/avalon.css" />
     <link rel="stylesheet" href="/calendar.css" />
+    <link rel="stylesheet" href="/calendar-actions.css" />
+    <link rel="stylesheet" href="/avalon-refined.css" />
+    <link rel="stylesheet" href="/account-navigation.css" />
+    <link rel="stylesheet" href="/calendar-navigation.css" />
   </head>
-  <body class="calendar-page">
-    <header>
-      <a href="/" class="brand">AVALON</a>
-      <nav>
-        <a href="/">Início</a>
-        <a href="/lojas.html?mode=organizer">Minha loja</a>
-        <a href="#manage">Publicar evento</a>
-      </nav>
-    </header>
-    <main>
-      <p class="eyebrow">A COMUNIDADE TEM ENCONTRO MARCADO</p>
-      <h1>Calendário das lojas</h1>
-      <p>Torneios e encontros das lojas parceiras. Horários de Brasília.</p>
-      <form id="filters">
-        <label>
-          Mês
-          <input id="month" type="month" required />
-        </label>
-        <label>
-          Jogo
-          <select id="game">
-            <option value="">Todos os jogos</option>
-          </select>
-        </label>
-        <label>
-          Loja
-          <select id="store">
-            <option value="">Todas as lojas</option>
-          </select>
-        </label>
-        <label>
-          Tipo
-          <select id="type">
-            <option value="">Todos</option>
-            <option value="tournament">Torneios</option>
-            <option value="event">Eventos</option>
-          </select>
-        </label>
-        <button>Consultar</button>
-      </form>
-      <div class="month-nav">
-        <button id="prev" type="button">Mês anterior</button>
-        <h2 id="month-title"></h2>
-        <button id="next" type="button">Próximo mês</button>
+  <body class="avalon-refresh calendar-page account-workspace calendar-workspace">
+    <a class="account-skip" href="#accountMain">Ir para o conteúdo</a>
+    <aside class="account-sidebar" id="accountSidebar" aria-label="Menu do calendário">
+      <div class="account-sidebar-brand">
+      <a href="/conta" class="brand">
+        <img src="/avalon-logo-20261220.png" alt="" width="36" height="36" />
+        AVALON
+      </a>
+      <button id="accountMenuClose" type="button" aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </div>
-      <p id="status" role="status" aria-live="polite"></p>
-      <div id="calendar" class="calendar-grid" aria-label="Calendário mensal"></div>
-      <section>
-        <h2>Programação do mês</h2>
+      <p class="account-nav-caption">SEU ESPAÇO NO AVALON</p>
+      <nav aria-label="Navegação do calendário">
+        <p class="account-nav-group">Minha conta</p>
+        <a href="/conta">Minha conta</a>
+        <a href="/conta#linkAccount">Vincular jogador</a>
+        <p class="account-nav-group">Área do Jogador</p>
+        <a href="/jogador#performance">Meu desempenho</a>
+        <a href="/jogador#partnerArea">Minhas lojas e créditos</a>
+        <a href="/jogador#profile">Perfil e fotos</a>
+        <a href="/jogador#playerRanking">Ranking mensal</a>
+        <p class="account-nav-group">Calendário</p>
+        <a href="#calendarHome" data-account-overview aria-current="page">Visão geral</a>
+        <a href="#agenda">Explorar agenda</a>
+        <a href="#program">Programação do mês</a>
+        <a href="#manage">Publicar evento</a>
+        <p class="account-nav-group">Organização</p>
+        <a href="/lojas.html?mode=organizer">Gerenciar lojas</a>
+        <a href="/organizador-independente">Organizador independente</a>
+        <a href="/conectar-windows">Computadores autorizados</a>
+        <p class="account-nav-group">Comunidade</p>
+        <a href="/inicio">Início</a>
+      </nav>
+    </aside>
+    <button class="account-menu-backdrop" id="accountMenuBackdrop" type="button" aria-label="Fechar menu" tabindex="-1" hidden></button>
+    <header class="account-topbar">
+      <button id="accountMenuToggle" type="button" aria-controls="accountSidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button>
+      <span>Comunidade <span class="account-topbar-separator">/</span> Calendário de eventos</span>
+      <a href="/conta">Minha conta</a>
+    </header>
+    <main id="accountMain" tabindex="-1">
+      <section class="calendar-hero" id="calendarHome" aria-labelledby="calendar-heading">
+        <div>
+          <p class="eyebrow">CALENDÁRIO DAS LOJAS PARCEIRAS</p>
+          <h1 id="calendar-heading">
+            Seu próximo duelo
+            <br />
+            <span>já tem data.</span>
+          </h1>
+          <p>
+            Encontre sua mesa. Reúna sua comunidade.
+            <br />
+            Torneios e encontros, em uma só agenda.
+          </p>
+          <a href="#agenda" class="hero-agenda-link">Explorar programação</a>
+        </div>
+        <div class="calendar-hero-art" aria-hidden="true">
+          <svg viewBox="0 0 360 280" fill="none">
+            <rect
+              x="64"
+              y="38"
+              width="244"
+              height="208"
+              rx="24"
+              fill="#142f43"
+              stroke="#779bad"
+            />
+            <path
+              d="M64 96H308M118 20V58M254 20V58"
+              stroke="#e9ca83"
+              stroke-width="8"
+              stroke-linecap="round"
+            />
+            <g fill="#406276">
+              <rect x="94" y="120" width="38" height="30" rx="6" />
+              <rect x="146" y="120" width="38" height="30" rx="6" />
+              <rect x="198" y="120" width="38" height="30" rx="6" />
+              <rect x="250" y="120" width="28" height="30" rx="6" />
+              <rect x="94" y="164" width="38" height="30" rx="6" />
+              <rect x="198" y="164" width="38" height="30" rx="6" />
+              <rect x="250" y="164" width="28" height="30" rx="6" />
+            </g>
+            <rect x="140" y="158" width="50" height="44" rx="10" fill="#e9ca83" />
+            <path
+              d="m152 180 8 8 17-18"
+              stroke="#102638"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <rect
+              x="24"
+              y="212"
+              width="168"
+              height="40"
+              rx="12"
+              fill="#244b5d"
+              stroke="#6b9aa6"
+            />
+            <path
+              d="M44 225h18m-18 12h54m12-12h60m-60 12h36"
+              stroke="#a6d5dc"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="hero-art-label">O jogo conecta. A agenda reúne.</span>
+        </div>
+      </section>
+      <section class="calendar-explorer" id="agenda" aria-labelledby="explorer-title">
+        <div class="calendar-section-heading">
+          <div>
+            <p class="eyebrow">ENCONTRE SEU EVENTO</p>
+            <h2 id="explorer-title">Uma agenda. Todos os jogos.</h2>
+          </div>
+          <span class="calendar-timezone">Horários de Brasília</span>
+        </div>
+        <form id="filters">
+          <label>
+            Mês
+            <input id="month" type="month" required />
+          </label>
+          <label>
+            Jogo
+            <select id="game">
+              <option value="">Todos os jogos</option>
+            </select>
+          </label>
+          <label>
+            Loja
+            <select id="store">
+              <option value="">Todas as lojas</option>
+            </select>
+          </label>
+          <label>
+            Tipo
+            <select id="type">
+              <option value="">Todos</option>
+              <option value="tournament">Torneios</option>
+              <option value="event">Eventos</option>
+            </select>
+          </label>
+          <button class="calendar-filter-button">Buscar eventos</button>
+        </form>
+        <div class="month-nav">
+          <button id="prev" type="button">Mês anterior</button>
+          <h2 id="month-title"></h2>
+          <button id="next" type="button">Próximo mês</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div
+          class="calendar-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Calendário mensal. Em telas pequenas, role horizontalmente para ver todos os dias."
+        >
+          <div id="calendar" class="calendar-grid" aria-label="Calendário mensal"></div>
+        </div>
+        <p class="calendar-scroll-hint">
+          Deslize o calendário para ver a semana completa. A programação abaixo reúne
+          todos os eventos.
+        </p>
+      </section>
+      <section class="calendar-program" id="program" aria-labelledby="program-title">
+        <div class="calendar-section-heading">
+          <div>
+            <p class="eyebrow">ENCONTROS QUE MOVEM A COMUNIDADE</p>
+            <h2 id="program-title">Programação do mês</h2>
+          </div>
+          <a href="#agenda">Ajustar filtros</a>
+        </div>
         <div id="events" class="event-cards"></div>
       </section>
       <section id="manage">
-        <h2>Publique pela sua loja</h2>
+        <p class="eyebrow">SUA LOJA NO MAPA</p>
+        <h2>O próximo encontro começa com você.</h2>
         <p>
-          Proprietários e equipe de gestão podem criar, editar, cancelar ou retirar
-          anúncios. A loja precisa ter o perfil publicado para aparecer na agenda.
+          Lojistas e organizadores independentes podem criar, editar, cancelar ou retirar
+          anúncios. Para publicar pela loja, o perfil dela deve estar público.
+          Organizadores podem publicar sem vínculo com lojas.
         </p>
         <p id="manage-info"></p>
+        <p>
+          Salve o anúncio para adicionar a imagem de chamada e consultar os pré-check-ins.
+        </p>
         <form id="editor" hidden>
           <input name="id" type="hidden" />
           <input name="revision" type="hidden" value="0" />
           <label>
-            Loja responsável
+            Publicar como
             <select name="store" required></select>
+          </label>
+          <label id="organizer-name-label" hidden>
+            Nome da organização
+            <input name="organizerName" maxlength="80" />
           </label>
           <label>
             Título
@@ -119,14 +253,58 @@
             </select>
           </label>
           <div class="actions wide">
+            <label class="wide">
+              Torneio com os resultados
+              <select name="tournamentId">
+                <option value="">Sem torneio ligado</option>
+              </select>
+              <small>
+                Selecione o torneio da sua loja ou organização, com o mesmo jogo e data.
+                Assim, o deck do pré-check-in entra no desempenho do jogador. Você pode
+                ligar depois de criar ou sincronizar o torneio no site.
+              </small>
+            </label>
+            <label class="checkin-option">
+              <input name="checkinEnabled" type="checkbox" checked />
+              Permitir pré-check-in dos jogadores
+            </label>
             <button id="save">Salvar evento</button>
             <button id="new-event" type="button">Novo evento</button>
           </div>
         </form>
         <p id="save-status" role="status" aria-live="polite"></p>
+        <section
+          id="event-image-editor"
+          class="image-editor"
+          hidden
+          aria-labelledby="event-image-title"
+        >
+          <h3 id="event-image-title">Imagem de chamada</h3>
+          <p>
+            Envie JPEG ou PNG de até 4 MB. A imagem será pública quando o evento for
+            publicado.
+          </p>
+          <label>
+            Selecionar imagem
+            <input id="event-image-file" type="file" accept="image/jpeg,image/png" />
+          </label>
+          <img
+            id="event-image-preview"
+            alt="Imagem de chamada do evento em edição"
+            hidden
+          />
+          <div class="actions">
+            <button id="upload-event-image" type="button">Enviar imagem</button>
+            <button id="remove-event-image" type="button">Remover imagem</button>
+            <button id="show-event-checkins" type="button">Ver pré-check-ins</button>
+          </div>
+          <p id="image-status" role="status" aria-live="polite"></p>
+          <div id="checkin-list"></div>
+        </section>
         <div id="managed-events"></div>
       </section>
     </main>
+    <script type="module" src="/account-navigation.js"></script>
     <script type="module" src="/calendar.js"></script>
   </body>
 </html>

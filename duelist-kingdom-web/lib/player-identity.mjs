@@ -12,6 +12,16 @@ export async function playerIdentity(db, req) {
     const url = new URL(req.url),
       store = url.searchParams.get('store') || '';
     if (req.method === 'GET') {
+      if (url.searchParams.get('personal') === '1') {
+        if (store || [...url.searchParams.keys()].some(k => k !== 'personal'))
+          fail('Consulta inválida.');
+        const players = await db.prepare(`SELECT upper(trim(json_extract(p.value,'$.rankingId'))) AS rankingId,
+          max(json_extract(p.value,'$.name')) AS name FROM tournaments t,json_each(t.data,'$.players') p
+          WHERE t.owner_id=? AND json_extract(p.value,'$.rankingId') IS NOT NULL
+          GROUP BY upper(trim(json_extract(p.value,'$.rankingId'))) LIMIT 2000`).bind(user).all();
+        const linked = await db.prepare('SELECT ranking_id FROM player_personal_links WHERE user_id=?').bind(user).first();
+        return json({accountId:user,players:players.results.filter(p=>p.rankingId),rankingId:linked?.ranking_id || null});
+      }
       if (!store) {
         const links = await db
           .prepare(
@@ -73,6 +83,20 @@ export async function playerIdentity(db, req) {
     }
     if (!body || typeof body !== 'object' || Array.isArray(body))
       fail('Dados inválidos.');
+    if (body.action === 'link-personal') {
+      if (url.search || Object.keys(body).some(k => !['action','rankingId'].includes(k)))
+        fail('Campos não permitidos.');
+      const rankingId = typeof body.rankingId === 'string' ? body.rankingId.trim().toUpperCase() : '';
+      if (!/^[A-Z0-9_-]{1,40}$/.test(rankingId)) fail('Informe um ID válido do jogador.');
+      const exists = await db.prepare(`SELECT 1 AS found FROM tournaments t,json_each(t.data,'$.players') p
+        WHERE t.owner_id=? AND upper(trim(json_extract(p.value,'$.rankingId')))=? LIMIT 1`).bind(user,rankingId).first();
+      if (!exists) fail('Este jogador não está nos torneios do seu espaço pessoal.',404);
+      await db.prepare('INSERT INTO player_personal_links(user_id,ranking_id,linked_at) VALUES(?,?,?) ON CONFLICT(user_id) DO NOTHING')
+        .bind(user,rankingId,new Date().toISOString()).run();
+      const saved = await db.prepare('SELECT ranking_id FROM player_personal_links WHERE user_id=?').bind(user).first();
+      if (saved?.ranking_id !== rankingId) fail('Sua conta já possui outro jogador vinculado neste espaço.',409);
+      return json({ok:true,accountId:user,rankingId});
+    }
     if (body.action === 'invite') {
       if (Object.keys(body).some((k) => !['action', 'rankingId', 'walletId'].includes(k)))
         fail('Campos não permitidos.');

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Avalon Tournament Store Manager · Lojas e comunidade</title>
     <script src="/theme.js"></script>
-    <link rel="icon" href="/avalon-icon.svg" />
+    <link rel="icon" href="/avalon-favicon-20261220.png" type="image/png" sizes="64x64" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/ubw.css" />
     <link rel="stylesheet" href="/kingdom.css" />
@@ -17,25 +17,56 @@
     <script src="/game-worlds.js"></script>
     <link rel="stylesheet" href="/avalon.css" />
     <link rel="stylesheet" href="/extra-games.css" />
+    <link rel="stylesheet" href="/avalon-refined.css" />
+    <link rel="stylesheet" href="/account-navigation.css" />
+    <link rel="stylesheet" href="/stores-navigation.css" />
   </head>
-  <body class="league-space">
-    <header>
-      <a class="brand" href="/">
-        <img src="/avalon-icon.svg" width="34" height="40" alt="" />
+  <body class="avalon-refresh league-space account-workspace stores-workspace">
+    <a class="account-skip" href="#accountMain">Ir para o conteúdo</a>
+    <aside class="account-sidebar" id="accountSidebar" aria-label="Menu das lojas">
+      <div class="account-sidebar-brand">
+      <a class="brand" href="/conta">
+        <img src="/avalon-logo-20261220.png" width="34" height="40" alt="" />
         <span class="brand-words">
           AVALON
           <span>Tournament Store Manager</span>
         </span>
       </a>
+      <button id="accountMenuClose" type="button" aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="account-nav-caption">SEU ESPAÇO NO AVALON</p>
+      <nav aria-label="Navegação das lojas">
+        <p class="account-nav-group">Minha conta</p>
+        <a href="/conta">Minha conta</a>
+        <a href="/conta#linkAccount">Vincular jogador</a>
+        <p class="account-nav-group">Área do Jogador</p>
+        <a href="/jogador#performance">Meu desempenho</a>
+        <a href="/jogador#partnerArea">Minhas lojas e créditos</a>
+        <a href="/jogador#profile">Perfil e fotos</a>
+        <a href="/jogador#playerRanking">Ranking mensal</a>
+        <p class="account-nav-group">Lojas e comunidade</p>
+        <a href="/lojas.html" data-account-overview aria-current="page">Todas as lojas</a>
+        <a href="/calendario">Calendário de eventos</a>
+        <a href="/inicio">Início</a>
+        <p class="account-nav-group">Organização</p>
+        <a href="/lojas.html?mode=organizer">Gerenciar lojas</a>
+        <a href="/organizador-independente">Organizador independente</a>
+        <a href="/conectar-windows">Computadores autorizados</a>
+      </nav>
+    </aside>
+    <button class="account-menu-backdrop" id="accountMenuBackdrop" type="button" aria-label="Fechar menu" tabindex="-1" hidden></button>
+    <header class="account-topbar">
+      <button id="accountMenuToggle" type="button" aria-controls="accountSidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button>
+      <span>Comunidade <span class="account-topbar-separator">/</span> Lojas</span>
       <div>
-        <a class="text" href="/">Trocar perfil</a>
-        <div class="theme-switch">
+        <a class="stores-account-link" href="/conta">Minha conta</a>
+        <div class="theme-switch" aria-label="Aparência do site">
           <button data-theme-choice="light">☼ Claro</button>
           <button data-theme-choice="dark">☾ Escuro</button>
         </div>
       </div>
     </header>
-    <main>
+    <main id="accountMain" tabindex="-1">
       <div id="leagueStatus" role="status">Conectando à comunidade…</div>
       <section id="storePicker">
         <div class="eyebrow">LOJAS E COMUNIDADE</div>
@@ -238,6 +269,7 @@
         <span>Gestão de lojas e comunidade · projeto independente</span>
       </footer>
     </main>
+    <script type="module" src="/account-navigation.js"></script>
     <script type="module" src="/league.js"></script>
   </body>
 </html>

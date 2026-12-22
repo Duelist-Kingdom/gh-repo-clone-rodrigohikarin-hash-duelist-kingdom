@@ -1,3 +1,4 @@
+import { eventImage, eventCheckin, bindCalendarCheckin } from './calendar-actions.js';
 import { GAMES } from './swiss-core.mjs';
 import { escapeOptionalHtml as esc } from './ui/dom.js';
 const $ = (id) => document.getElementById(id);
@@ -116,7 +117,7 @@ async function loadAgenda() {
       ? d.events
           .map(
             (e, index) =>
-              `<article class="hub-card" id="hub-event-${index}"><p>${esc(e.date.split('-').reverse().join('/'))} · ${esc(e.time)}</p><h3>${esc(e.title)}</h3><strong>${esc(e.storeName)}</strong><p>${esc(GAMES[e.game]?.name || 'Comunidade')} · ${e.type === 'tournament' ? 'Torneio' : 'Evento'}</p><p>${esc(e.location)}</p><p class="hub-description">${esc(e.description)}</p>${e.status === 'cancelled' ? '<p class="hub-cancelled">Cancelado</p>' : e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">Informações e inscrição</a>` : ''}</article>`,
+              `<article class="hub-card" id="hub-event-${index}">${eventImage(e)}<p>${esc(e.date.split('-').reverse().join('/'))} · ${esc(e.time)}</p><h3>${esc(e.title)}</h3><strong>${esc(e.storeName)}</strong><p>${esc(GAMES[e.game]?.name || 'Comunidade')} · ${e.type === 'tournament' ? 'Torneio' : 'Evento'}</p><p>${esc(e.location)}</p><p class="hub-description">${esc(e.description)}</p>${e.status === 'cancelled' ? '<p class="hub-cancelled">Cancelado</p>' : e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">Informações e inscrição</a>` : ''}${eventCheckin(e, d.authenticated)}</article>`,
           )
           .join('')
       : '<p>Nenhum evento neste período e filtros. Escolha outro mês ou loja.</p>';
@@ -147,5 +148,6 @@ window.addEventListener('pageshow', (e) => {
     loadAgenda();
   }
 });
+bindCalendarCheckin($('hubAgenda'), loadAgenda);
 loadHub();
 loadAgenda();

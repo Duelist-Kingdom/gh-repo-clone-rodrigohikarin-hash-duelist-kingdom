@@ -4,26 +4,48 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Avalon · Minha área</title>
-    <link rel="icon" href="/avalon-icon.svg" />
+    <link rel="icon" href="/avalon-favicon-20261220.png" type="image/png" sizes="64x64" />
     <link rel="stylesheet" href="/avalon-account.css" />
+    <link rel="stylesheet" href="/avalon-refined.css" />
+    <link rel="stylesheet" href="/account-navigation.css" />
   </head>
-  <body>
-    <header>
+  <body class="avalon-refresh account-page account-workspace">
+    <a class="account-skip" href="#accountMain">Ir para o conteúdo</a>
+    <aside class="account-sidebar" id="accountSidebar" aria-label="Menu da conta">
+      <div class="account-sidebar-brand">
       <a class="brand" href="/conta">
-        <img src="/avalon-icon.svg" alt="" width="32" height="38" />
+        <img src="/avalon-logo-20261220.png" alt="" width="32" height="38" />
         AVALON
       </a>
-      <nav>
-        <a href="/inicio">Início</a>
-        <a href="/jogador">Perfil e fotos</a>
-        <a href="/lojas.html?mode=organizer">Gerenciar lojas</a>
+      <button id="accountMenuClose" type="button" aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="account-nav-caption">SEU ESPAÇO NO AVALON</p>
+      <nav aria-label="Navegação da conta">
+        <p class="account-nav-group">Minha conta</p>
+        <a href="/conta" data-account-overview aria-current="page">Visão geral</a>
         <a href="#myStores">Minhas lojas</a>
         <a href="#linkAccount">Vincular jogador</a>
+        <p class="account-nav-group">Comunidade</p>
+        <a href="/jogador">Perfil e fotos</a>
         <a href="/calendario">Calendário</a>
-        <button id="signOut" type="button">Sair da conta</button>
+        <a href="/inicio">Início</a>
+        <p class="account-nav-group">Organização</p>
+        <a href="/lojas.html?mode=organizer">Gerenciar lojas</a>
+        <a href="/organizador-independente">Organizador independente</a>
+        <a href="/conectar-windows">Computadores autorizados</a>
       </nav>
+      <div class="account-sidebar-footer"><button id="signOut" type="button">Sair da conta</button></div>
+    </aside>
+    <button class="account-menu-backdrop" id="accountMenuBackdrop" type="button" aria-label="Fechar menu" tabindex="-1" hidden></button>
+    <header class="account-topbar">
+      <button id="accountMenuToggle" type="button" aria-controls="accountSidebar" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Menu
+      </button>
+      <span>Conta Avalon <span class="account-topbar-separator">/</span> Minha área</span>
+      <a href="/jogador#performance">Meu desempenho</a>
     </header>
-    <main>
+    <main id="accountMain" tabindex="-1">
       <section class="account-hero">
         <p class="eyebrow">MINHA CONTA AVALON</p>
         <h1 id="greeting">Carregando sua conta…</h1>
@@ -144,6 +166,19 @@
           Conferindo o vínculo…
         </p>
       </section>
+      <section id="personalLink" class="panel" hidden>
+        <p class="eyebrow">SEUS TORNEIOS ANTIGOS</p>
+        <h2>Meu jogador no espaço pessoal</h2>
+        <p>Escolha somente seu próprio cadastro nos torneios que você administra no espaço pessoal antigo. O vínculo permite consultar seu desempenho e mantém os IDs, os placares e os rankings existentes.</p>
+        <form id="personalLinkForm">
+          <label>Meu jogador da simulação ou dos torneios antigos
+            <select id="personalLinkPlayer" required></select>
+          </label>
+          <button type="submit">Vincular este jogador à minha conta</button>
+        </form>
+        <p id="personalLinkStatus" role="status" aria-live="polite"></p>
+        <a href="/jogador#performance">Conferir Meu desempenho</a>
+      </section>
       <section id="management" class="panel" hidden>
         <p class="eyebrow">ACESSO DA EQUIPE</p>
         <h2>Vincular jogadores da minha loja</h2>
@@ -181,5 +216,6 @@
       <a href="/privacidade.html">Privacidade</a>
     </footer>
     <script type="module" src="/avalon-account.js"></script>
+    <script type="module" src="/account-navigation.js"></script>
   </body>
 </html>

@@ -1,81 +1,86 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-player-forest="true" data-default-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Avalon Tournament Store Manager · Espaço do jogador</title>
-    <meta name="theme-color" content="#14121c" />
+    <meta name="theme-color" content="#0f1f17" />
     <script src="theme.js"></script>
-    <link rel="icon" href="avalon-icon.svg" />
+    <link rel="icon" href="/avalon-favicon-20261220.png" type="image/png" sizes="64x64" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="ubw.css" />
     <link rel="stylesheet" href="kingdom.css" />
     <link rel="stylesheet" href="polish.css" />
     <link rel="stylesheet" href="player.css" />
     <link rel="stylesheet" href="/player-hub.css" />
+    <link rel="stylesheet" href="/calendar-actions.css" />
     <link rel="stylesheet" href="/profile-media.css" />
     <link rel="stylesheet" href="/match-history.css" />
     <link rel="stylesheet" href="/game-worlds.css" />
     <script src="/game-worlds.js"></script>
     <link rel="stylesheet" href="/avalon.css" />
     <link rel="stylesheet" href="/extra-games.css" />
+    <link rel="stylesheet" href="/ranking-visuals.css" />
+    <link rel="stylesheet" href="/player-performance.css" />
+    <link rel="stylesheet" href="/player-forest.css" />
+    <link rel="stylesheet" href="/avalon-refined.css" />
+    <link rel="stylesheet" href="/account-navigation.css" />
+    <link rel="stylesheet" href="/player-navigation.css" />
   </head>
-  <body class="player-space">
-    <aside>
-      <a class="brand" href="jogador.html">
-        <img src="avalon-icon.svg" width="38" height="42" alt="" />
+  <body class="avalon-refresh player-space player-navigation">
+    <a class="account-skip" href="#accountMain">Ir para o conteúdo</a>
+    <aside class="account-sidebar" id="accountSidebar" aria-label="Menu do jogador">
+      <div class="account-sidebar-brand">
+      <a class="brand" href="/conta">
+        <img src="/avalon-logo-20261220.png" width="38" height="42" alt="" />
         <span class="brand-words">
           AVALON
           <span>Tournament Store Manager</span>
         </span>
       </a>
-      <div class="edition">ESPAÇO DO JOGADOR</div>
-      <div class="forge-mark">SUA JORNADA NO REINO</div>
-      <small>ACOMPANHE SUA TEMPORADA</small>
-      <nav aria-label="Navegação do jogador">
-        <a href="#partnerArea"><span>Minhas lojas e créditos</span></a>
-        <a href="#partnerCalendar"><span>Calendário unificado</span></a>
-        <a href="#profile"><span>Meu perfil</span></a>
-        <a href="#matchHistory"><span>Histórico de confrontos</span></a>
-        <a href="#journey" class="active">
-          ✦
-          <span>Minha jornada</span>
-        </a>
-        <a href="#playerTournaments">
-          ▦
-          <span>Torneios e mesas</span>
-        </a>
-        <a href="#playerRanking">
-          ♜
-          <span>Ranking mensal</span>
-        </a>
-      </nav>
-      <div class="side-bottom">
-        <p>Consulte seus resultados pelo ID cadastrado pelo organizador.</p>
-        <a href="/organizador" class="text">Ir para o organizador ↗</a>
+      <button id="accountMenuClose" type="button" aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       </div>
+      <p class="account-nav-caption">SEU ESPAÇO NO AVALON</p>
+      <nav aria-label="Navegação do jogador">
+        <p class="account-nav-group">Minha conta</p>
+        <a href="/conta">Minha conta</a>
+        <a href="/conta#linkAccount">Vincular jogador</a>
+        <p class="account-nav-group">Área do Jogador</p>
+        <a href="#journey" data-account-overview aria-current="page">Minha jornada</a>
+        <a href="#performance">Meu desempenho</a>
+        <a href="#partnerArea">Minhas lojas e créditos</a>
+        <a href="#profile">Perfil e fotos</a>
+        <a href="#playerTournaments">Torneios e mesas</a>
+        <a href="#playerRanking">Ranking mensal</a>
+        <a href="#matchHistory">Histórico de confrontos</a>
+        <p class="account-nav-group">Comunidade</p>
+        <a href="#partnerCalendar">Calendário unificado</a>
+        <a href="/calendario">Calendário de eventos</a>
+        <a href="/inicio">Início</a>
+        <p class="account-nav-group">Organização</p>
+        <a href="/lojas.html?mode=organizer">Gerenciar lojas</a>
+        <a href="/organizador-independente">Organizador independente</a>
+        <a href="/conectar-windows">Computadores autorizados</a>
+      </nav>
     </aside>
+    <button class="account-menu-backdrop" id="accountMenuBackdrop" type="button" aria-label="Fechar menu" tabindex="-1" hidden></button>
     <div class="shell">
-      <header>
+      <header class="account-topbar">
+        <button id="accountMenuToggle" type="button" aria-controls="accountSidebar" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu</button>
         <span>
           Jogador
           <span class="muted">/ Sua temporada</span>
         </span>
         <div>
-          <a href="/calendario.html" class="text">Calendário de eventos</a>
-          <a href="/" class="text">Trocar perfil</a>
-          <div class="space-switch" aria-label="Escolher espaço">
-            <a href="/organizador">Organizador</a>
-            <a href="jogador.html" aria-current="page">Jogador</a>
-          </div>
+          <a href="/conta" class="player-account-link">Minha conta</a>
           <div class="theme-switch" aria-label="Aparência do site">
             <button data-theme-choice="light">☼ Claro</button>
             <button data-theme-choice="dark">☾ Escuro</button>
           </div>
         </div>
       </header>
-      <div class="game-tabs" role="tablist" aria-label="Modalidade do torneio"></div>
-      <main>
+      <div class="game-tabs" data-menu-background role="tablist" aria-label="Modalidade do torneio"></div>
+      <main id="accountMain" tabindex="-1">
         <section id="journey">
           <div class="eyebrow">SEU PRÓXIMO CAPÍTULO COMEÇA AQUI</div>
           <h1>
@@ -92,6 +97,143 @@
             aria-label="Foto e capa do jogador"
           ></section>
           <script type="module" src="/profile-media.js"></script>
+          <section
+            id="performance"
+            class="player-hub performance"
+            aria-labelledby="performanceTitle"
+          >
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">CADA TORNEIO, UM APRENDIZADO</div>
+                <h2 id="performanceTitle">Meu desempenho</h2>
+              </div>
+              <span class="perf-private">Pessoal e privado</span>
+            </div>
+            <p>
+              Entenda seus resultados e registre o que funcionou. Os números vêm dos
+              torneios encerrados vinculados à sua conta Avalon.
+            </p>
+            <form id="perfFilters" class="hub-filters">
+              <label>
+                De
+                <input id="perfFrom" type="month" min="2020-01" max="2099-12" required />
+              </label>
+              <label>
+                Até
+                <input id="perfTo" type="month" min="2020-01" max="2099-12" required />
+              </label>
+              <label>
+                Jogo
+                <select id="perfGame"></select>
+              </label>
+              <button type="submit">Consultar desempenho</button>
+            </form>
+            <p id="perfStatus" role="status" aria-live="polite"></p>
+            <div id="perfContent" hidden>
+              <label class="perf-source">
+                Loja ou organização
+                <select id="perfSource">
+                  <option value="">Todas as minhas participações</option>
+                </select>
+              </label>
+              <div id="perfMetrics" class="perf-metrics"></div>
+              <p class="muted">
+                Taxa de vitória = vitórias ÷ partidas disputadas. Inclui suíço e Top Cut.
+                Byes ficam separados; derrotas duplas contam nas partidas e aparecem à
+                parte. Pontos do suíço seguem as regras existentes do jogo. A colocação
+                considera a classificação do suíço e o Top Cut, quando houver. Empates e
+                eliminados na mesma fase aparecem em faixas. O Top 4 conta somente quando
+                toda a faixa está entre os quatro primeiros. Registros incompletos não
+                confirmam colocação.
+              </p>
+              <div class="perf-columns">
+                <article class="perf-panel">
+                  <h3>Evolução por mês</h3>
+                  <p class="muted">
+                    Sua taxa de vitória nas partidas disputadas, mês a mês.
+                  </p>
+                  <div id="perfTrend"></div>
+                </article>
+                <article class="perf-panel">
+                  <h3>Meus decks em torneios</h3>
+                  <p class="muted">
+                    Decks informados por você; resultados registrados pela organização.
+                    Amostras pequenas não indicam superioridade de um deck.
+                  </p>
+                  <div id="perfDecks"></div>
+                </article>
+              </div>
+              <article class="perf-panel perf-goals" aria-labelledby="perfGoalsTitle">
+                <div class="section-head">
+                  <div>
+                    <div class="eyebrow">UM PASSO DE CADA VEZ</div>
+                    <h3 id="perfGoalsTitle">Minhas metas</h3>
+                  </div>
+                  <span class="perf-private">Só você pode editar</span>
+                </div>
+                <p class="muted">
+                  O progresso considera o jogo, as lojas e o período consultados. Seus
+                  alvos são salvos por jogo e acompanham sua conta.
+                </p>
+                <div id="perfGoalsProgress" class="perf-goal-cards"></div>
+                <details>
+                  <summary>Ajustar minhas metas</summary>
+                  <form id="perfGoalsForm" class="perf-goal-form">
+                    <label>
+                      Torneios no Top 4
+                      <input
+                        id="perfTop4Target"
+                        type="number"
+                        min="1"
+                        max="1000"
+                        step="1"
+                        required
+                      />
+                    </label>
+                    <label>
+                      Taxa de vitória desejada (%)
+                      <input
+                        id="perfRateTarget"
+                        type="number"
+                        min="1"
+                        max="100"
+                        step="1"
+                        required
+                      />
+                    </label>
+                    <button id="perfSaveGoals" type="submit">Salvar minhas metas</button>
+                  </form>
+                </details>
+                <p id="perfGoalsStatus" role="status" aria-live="polite"></p>
+              </article>
+              <article class="perf-quality">
+                <h3>Minha base de dados</h3>
+                <p id="perfQuality"></p>
+                <p>
+                  Use o mesmo nome para o mesmo deck e anote seu aprendizado após cada
+                  evento. Se um torneio não aparecer, peça à loja que confira o vínculo da
+                  sua conta em
+                  <a href="/conta">Minha conta</a>
+                  . Nenhum vínculo é feito apenas pelo nome do jogador.
+                </p>
+              </article>
+              <div class="section-head">
+                <h3>Diário de torneios</h3>
+                <span id="perfCount"></span>
+              </div>
+              <p class="muted">
+                Somente você pode consultar e editar suas anotações. Elas não alteram
+                resultados oficiais, rankings ou créditos. Para corrigir um placar, fale
+                com a organização.
+              </p>
+              <div id="perfEvents"></div>
+              <div class="perf-pagination">
+                <button id="perfPrev" type="button">Anterior</button>
+                <span id="perfPage" aria-live="polite"></span>
+                <button id="perfNext" type="button">Próxima</button>
+              </div>
+            </div>
+          </section>
           <section id="partnerArea" class="player-hub" aria-labelledby="partnerTitle">
             <div class="section-head">
               <div>
@@ -123,10 +265,7 @@
             </form>
             <p id="hubStatus" role="status" aria-live="polite"></p>
             <p id="hubSignIn" hidden>
-              <a
-                href="/entrar?returnTo=%2Fjogador"
-                target="_top"
-              >
+              <a href="/entrar?returnTo=%2Fjogador" target="_top">
                 Entrar para ver meus créditos e rankings
               </a>
             </p>
@@ -284,8 +423,10 @@
         </footer>
       </main>
     </div>
+    <script type="module" src="/account-navigation.js"></script>
     <script type="module" src="player.js"></script>
     <script type="module" src="/player-hub.js"></script>
     <script type="module" src="/match-history.js"></script>
+    <script type="module" src="/player-performance.js"></script>
   </body>
 </html>

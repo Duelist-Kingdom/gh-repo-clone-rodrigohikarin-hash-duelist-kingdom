@@ -1,0 +1,39 @@
+body.independent-workspace {--account-nav-width:260px;--text:var(--ink);}
+body.independent-workspace > .account-sidebar {position:fixed;width:var(--account-nav-width);height:100dvh;padding:26px 18px 18px;background:var(--surface);}
+.independent-workspace .account-sidebar .brand-words {font-size:19px;letter-spacing:.12em;}
+.independent-workspace .account-sidebar .brand-words > span {font-size:11px;letter-spacing:0;}
+.independent-workspace .account-sidebar-brand,.independent-workspace .account-sidebar nav {flex-shrink:0;}
+.independent-workspace .edition {margin:12px 10px 0;font-size:12px;line-height:1.5;}
+.independent-workspace .forge-mark,.independent-workspace aside > small {display:none;}
+.independent-workspace .account-sidebar nav {margin:0;padding:0;overflow:visible;flex-wrap:nowrap;}
+.independent-workspace .account-sidebar nav button {width:100%;text-align:left;border:1px solid transparent;min-height:46px;padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.45;color:var(--ink);background:transparent;}
+.independent-workspace .account-sidebar nav button span {margin-left:10px;font-size:15px;}
+.independent-workspace .account-sidebar nav a {color:var(--ink);}
+.independent-workspace .account-sidebar nav :is(a,button):hover {background:var(--soft);border-color:var(--line);}
+.independent-workspace .account-sidebar nav button.active {background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border);box-shadow:inset 3px 0 var(--accent);}
+.independent-workspace .side-bottom {display:block;margin-top:auto;font-size:14px;}
+.independent-workspace .side-bottom #cloudStatus {font-size:14px;}
+.independent-workspace .side-bottom :is(button,label) {font-size:14px;min-height:44px;}
+.independent-workspace .shell {margin-left:var(--account-nav-width);min-width:0;}
+.independent-workspace .account-topbar {margin-left:0;height:auto;min-height:82px;padding:16px clamp(16px,3vw,40px);background:var(--surface);gap:12px;border-top:2px solid #d6b66d;flex-wrap:wrap;}
+.independent-workspace .account-topbar > span {font-size:14px;}
+.independent-workspace .account-topbar > div {gap:12px;}
+.independent-workspace .independent-account-link {padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:14px;font-weight:650;color:var(--ink);}
+.independent-workspace .theme-switch button {min-height:44px;font-size:14px;}
+.independent-workspace main {min-width:0;}
+.independent-workspace #gameWorkspace:focus {outline:none;}
+@media (max-width:860px) {
+  body.independent-workspace > .account-sidebar {width:min(300px,85vw);}
+  body.independent-workspace.account-menu-open {overflow:hidden;}
+  .independent-workspace.account-menu-open .account-sidebar {transform:translateX(0);visibility:visible;}
+  .independent-workspace.account-menu-open .account-menu-backdrop {display:block;position:fixed;inset:0;z-index:40;border:0;border-radius:0;background:#020b13a8;padding:0;width:100%;height:100dvh;}
+  .independent-workspace .shell {margin-left:0;}
+  body.independent-workspace .account-topbar {position:sticky;top:0;z-index:30;display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:12px 16px;}
+  .independent-workspace .account-topbar > span {display:none;}
+  body.independent-workspace .account-topbar > div {display:contents;}
+  .independent-workspace .independent-account-link {justify-self:end;}
+}
+@media (max-width:600px) {
+  body.independent-workspace .account-topbar {grid-template-columns:auto 1fr;gap:8px;}
+  .independent-workspace .theme-switch {grid-column:1/-1;justify-content:flex-end;}
+}

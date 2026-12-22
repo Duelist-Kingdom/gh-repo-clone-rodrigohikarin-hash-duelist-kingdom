@@ -5,9 +5,14 @@ import { getEvents, saveEvent } from './events-service.js';
 import { getRanking } from './ranking-service.js';
 import { getMatchHistory } from './match-history-service.js';
 import { calendar } from './calendar-service.js';
+import { calendarExtras } from './calendar-extras.mjs';
+import { desktopDevice, desktopConnections } from './desktop-checkins.mjs';
 import { playerDashboard } from './player-dashboard.js';
+import { playerPerformance } from './player-performance.mjs';
+import { playerGoals } from './player-goals.mjs';
 import { playerIdentity } from './player-identity.mjs';
 import { playerProfileMedia } from './player-profile-media.mjs';
+import { organizer } from './organizer-service.mjs';
 const json = (data, status = 200) =>
   Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 async function ownRankingIds(db, user, store) {
@@ -82,12 +87,19 @@ export async function avalonApi({ db, auth, bucket }, original) {
     const path = new URL(original.url).pathname;
     if (path.startsWith('/api/avalon-auth/'))
       return await handleAvalonAuth(auth, original);
+    if (path.startsWith('/api/desktop/device/'))
+      return await desktopDevice(db, original, path.slice('/api/desktop/device/'.length));
     const identity = await authenticatedRequest(auth, original, {
-      optional: path === '/api/calendar' && original.method === 'GET',
+      optional:
+        ['/api/calendar', '/api/calendar/media'].includes(path) &&
+        original.method === 'GET',
     });
     if (identity.response) return identity.response;
     const req = identity.request,
       user = identity.user;
+    if (path === '/api/desktop/connections')
+      return await desktopConnections(db, req, user);
+    if (path.startsWith('/api/organizer/')) return await organizer(db, req);
     if (path === '/api/avalon-me') {
       if (req.method !== 'GET') return json({ error: 'Método não permitido.' }, 405);
       const methods = await db
@@ -119,11 +131,21 @@ export async function avalonApi({ db, auth, bucket }, original) {
       });
     }
     if (path === '/api/player-identity') return await playerIdentity(db, req);
+    if (path === '/api/player-performance') return await playerPerformance(db, req);
+    if (path === '/api/player-goals') return await playerGoals(db, req);
     if (path === '/api/player-dashboard') {
       if (req.method !== 'GET') return json({ error: 'Método não permitido.' }, 405);
       return await playerDashboard(db, req);
     }
     if (path === '/api/calendar') return await calendar(db, req);
+    if (path.startsWith('/api/calendar/'))
+      return await calendarExtras(
+        db,
+        bucket,
+        req,
+        user,
+        path.slice('/api/calendar/'.length),
+      );
     if (path === '/api/league')
       return await personalLeague(db, req, await league(db, req), user);
     if (path === '/api/shop') return await shop(db, req);

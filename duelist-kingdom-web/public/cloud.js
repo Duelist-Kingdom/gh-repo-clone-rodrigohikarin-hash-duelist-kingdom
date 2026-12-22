@@ -3,6 +3,8 @@
  * por loja e usam revisões para detectar edições feitas em outra sessão.
  */
 (function () {
+  const eventsApi =
+    window.AVALON_SPACE === 'organizer' ? '/api/organizer/events' : '/api/events';
   const selectedStore = window.avalonStorage.getItem('kingdom-store') || '';
   const pendingKey =
     'duel-arena-cloud-pending-v1' + (selectedStore ? ':' + selectedStore : '');
@@ -83,7 +85,7 @@
           payload = JSON.stringify(entry.event);
         activeId = id;
         status('Salvando no banco de dados…');
-        const data = await request('/api/events', {
+        const data = await request(eventsApi, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ event: entry.event, revision: entry.revision }),
@@ -129,7 +131,7 @@
     callbacks = config;
     status('Conectando ao banco de dados…');
     try {
-      const data = await request('/api/events');
+      const data = await request(eventsApi);
       const cloud = new Map();
       for (const row of data.events) {
         cloud.set(row.event.id, row.event);

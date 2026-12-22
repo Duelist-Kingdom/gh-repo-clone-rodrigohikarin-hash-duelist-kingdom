@@ -1,5 +1,7 @@
 import { GAMES } from './swiss-core.mjs';
 import { escapeOptionalHtml as esc } from './ui/dom.js';
+import { eventImage, eventCheckin, bindCalendarCheckin } from './calendar-actions.js';
+import { calendarEditor } from './calendar-editor.js';
 const $ = (id) => document.getElementById(id),
   form = $('editor');
 let current = null,
@@ -20,8 +22,13 @@ const options =
 $('game').insertAdjacentHTML('beforeend', options);
 form.elements.game.innerHTML = options;
 const names = { draft: 'Rascunho', published: 'Publicado', cancelled: 'Cancelado' };
-const card = (e) =>
-  `<article class="calendar-card ${e.status === 'cancelled' ? 'cancelled' : ''}"><p>${esc(e.date.split('-').reverse().join('/'))} · ${esc(e.time)} · ${e.type === 'tournament' ? 'Torneio' : 'Evento'}</p><h3>${esc(e.title)}</h3><strong>${esc(e.storeName)}</strong><p>${esc(GAMES[e.game]?.name || 'Comunidade')} · ${esc(e.location)}</p><p class="description">${esc(e.description)}</p><p class="event-state">${names[e.status]}</p>${e.link && e.status !== 'cancelled' ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">Informações e inscrição</a>` : ''}</article>`;
+const gameStyle = (game) => (Object.hasOwn(GAMES, game) ? game : 'other');
+const todayInBrasilia = () =>
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+const card = (e) => {
+  const date = new Date(e.date + 'T12:00:00');
+  return `<article class="calendar-card ${e.status === 'cancelled' ? 'cancelled' : ''}" data-event-game="${gameStyle(e.game)}">${eventImage(e)}<div class="event-card-top"><time class="event-date" datetime="${esc(e.date)}"><b>${esc(e.date.slice(8))}</b><span>${esc(date.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', ''))}</span></time><span class="event-game">${esc(GAMES[e.game]?.name || 'Comunidade')}</span></div><p class="event-kind">${e.type === 'tournament' ? 'Torneio' : 'Evento'} · ${esc(e.time)}</p><h3>${esc(e.title)}</h3><strong class="event-store">${esc(e.storeName)}</strong><p class="event-date-full">${esc(e.date.split('-').reverse().join('/'))} · Horário de Brasília</p><p class="event-location">${esc(e.location)}</p><p class="description">${esc(e.description)}</p><div class="event-footer"><span class="event-state">${names[e.status]}</span>${e.link && e.status !== 'cancelled' ? `<a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">Informações e inscrição</a>` : ''}</div>${eventCheckin(e, current?.authenticated)}</article>`;
+};
 async function load() {
   const n = ++version;
   $('status').textContent = 'Carregando a programação…';
@@ -63,7 +70,7 @@ async function load() {
       Array.from({ length: days }, (_, i) => {
         const date = $('month').value + '-' + String(i + 1).padStart(2, '0'),
           events = data.events.filter((e) => e.date === date);
-        return `<div class="calendar-day"><b>${i + 1}</b>${events.map((e) => `<a class="day-event ${e.status === 'cancelled' ? 'cancelled' : ''}" href="#event-${encodeURIComponent(e.store + '-' + e.id)}">${esc(e.time)} ${esc(e.title)}${e.status === 'cancelled' ? ' (cancelado)' : ''}</a>`).join('')}</div>`;
+        return `<div class="calendar-day ${events.length ? 'has-events' : ''} ${date === todayInBrasilia() ? 'is-today' : ''}"><b ${date === todayInBrasilia() ? 'aria-current="date"' : ''}>${i + 1}</b>${events.map((e) => `<a class="day-event ${e.status === 'cancelled' ? 'cancelled' : ''}" data-event-game="${gameStyle(e.game)}" href="#event-${encodeURIComponent(e.store + '-' + e.id)}"><time>${esc(e.time)}</time>${esc(e.title)}${e.status === 'cancelled' ? ' (cancelado)' : ''}</a>`).join('')}</div>`;
       }).join('');
     $('events').innerHTML = data.events.length
       ? data.events
@@ -72,12 +79,12 @@ async function load() {
               `<div id="event-${encodeURIComponent(e.store + '-' + e.id)}">${card(e)}</div>`,
           )
           .join('')
-      : '<p>Nenhum evento publicado para estes filtros.</p>';
+      : '<div class="calendar-empty"><h3>Sua próxima partida ainda está por vir.</h3><p>Nenhum evento publicado para estes filtros. Experimente outro mês, jogo ou loja.</p></div>';
     $('status').textContent = data.events.length + ' evento(s) encontrado(s).';
     form.hidden = !data.managedStores.length;
     $('manage-info').innerHTML = data.managedStores.length
-      ? 'Seus anúncios são salvos na conta da loja. Rascunhos ficam visíveis apenas à gestão.'
-      : '<a href="/lojas.html?mode=organizer">Acesse ou cadastre sua loja para publicar.</a>';
+      ? 'Escolha sua loja ou Organizador independente. Rascunhos ficam visíveis apenas à organização responsável.'
+      : '<a href="/entrar?returnTo=%2Fcalendario%23manage">Entre na conta Avalon para publicar pela sua loja ou como organizador.</a>';
     const selectedStore = form.elements.store.value;
     form.elements.store.innerHTML = data.managedStores
       .map(
@@ -87,6 +94,7 @@ async function load() {
       .join('');
     if (data.managedStores.some((s) => s.id === selectedStore))
       form.elements.store.value = selectedStore;
+    syncPublisher();
     $('managed-events').innerHTML = data.managedEvents
       .map(
         (e, i) =>
@@ -110,9 +118,13 @@ async function load() {
             'description',
             'link',
             'status',
+            'organizerName',
           ])
             form.elements[key].value = event[key] ?? '';
           form.elements.store.disabled = true;
+          form.elements.checkinEnabled.checked = event.checkinEnabled !== false;
+          syncPublisher();
+          setImageEditor(event);
           form.scrollIntoView({ behavior: 'smooth' });
         }),
     );
@@ -146,6 +158,8 @@ $('new-event').onclick = () => {
   form.elements.id.value = '';
   form.elements.store.disabled = false;
   form.elements.store.value = store;
+  syncPublisher();
+  setImageEditor(null);
   $('save-status').textContent = 'Novo anúncio.';
 };
 form.onsubmit = async (event) => {
@@ -153,6 +167,7 @@ form.onsubmit = async (event) => {
   const values = Object.fromEntries(new FormData(form));
   values.store = form.elements.store.value;
   values.revision = Number(values.revision);
+  values.checkinEnabled = form.elements.checkinEnabled.checked;
   $('save').disabled = true;
   $('save-status').textContent = 'Salvando…';
   try {
@@ -168,6 +183,13 @@ form.onsubmit = async (event) => {
     form.elements.id.value = data.id;
     form.elements.revision.value = data.revision;
     form.elements.store.disabled = true;
+    setImageEditor({
+      ...data,
+      imageUrl: data.imageKey
+        ? '/api/calendar/media?' +
+          new URLSearchParams({ store: data.store, event: data.id })
+        : null,
+    });
     $('month').value = data.date.slice(0, 7);
     $('save-status').textContent = 'Evento salvo: ' + names[data.status] + '.';
     await load();
@@ -177,6 +199,15 @@ form.onsubmit = async (event) => {
     $('save').disabled = false;
   }
 };
+const { syncPublisher, setImageEditor } = calendarEditor(form, load);
+bindCalendarCheckin($('events'), load);
 load();
 
-window.addEventListener('pageshow',event=>{if(event.persisted){form.hidden=true;document.getElementById('managed-events').innerHTML='';load();}});
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    form.hidden = true;
+    setImageEditor(null);
+    document.getElementById('managed-events').innerHTML = '';
+    load();
+  }
+});

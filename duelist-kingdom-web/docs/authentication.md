@@ -1,21 +1,23 @@
-# Contas Avalon e permissões
+# Cadastro e login
 
-O site utiliza contas próprias do Avalon, com Better Auth e sessões armazenadas no D1. A entrada principal é `/entrar`; `/conta` mostra a conta autenticada e `/jogador` exige sessão. O login pelo ChatGPT deixou de ser a entrada dos jogadores.
+O Avalon oferece `/login.html`, `/cadastro.html` e `/conta.html`, usando o provider do Duelist Kingdom. Na publicação, os caminhos podem ser normalizados para `/login`, `/cadastro` e `/conta`. O cabeçalho inicial exibe os acessos de entrada e cadastro; com sessão válida, exibe Minha conta. A página de conexão aponta para o mesmo fluxo.
 
-Cada conta tem um identificador permanente. Jogadores acessam seus próprios dados; lojas e equipes ficam limitadas aos vínculos e permissões validados no servidor. Trocar apenas um identificador enviado pelo navegador não concede acesso a outra conta. Convites concedem funções da loja conforme as regras do servidor.
+Organizadores validam um convite em `POST /auth/organizer-invites/validate` antes de enviar nome, loja, e-mail, senha e confirmação para `POST /auth/register/organizer`. O cadastro cria a loja no próprio backend e já retorna a sessão. Não chama `POST /stores` uma segunda vez. Convites são emitidos pelo administrador fora do navegador; nenhuma chave administrativa é adicionada ao site. O login usa `POST /auth/login`.
 
-As senhas são protegidas pela biblioteca de autenticação. Os cookies de sessão usam HttpOnly, Secure e SameSite=Lax. As sessões expiram e são verificadas no banco; o servidor aplica limitação de tentativas e valida a origem das operações de escrita. Nenhuma senha ou chave de produção acompanha este repositório.
+`auth-flow.js` mantém a validação do convite e a política de senha alinhada aos DTOs: pelo menos 10 caracteres, maiúscula ASCII, minúscula ASCII, número e símbolo. Nome e loja têm 2 a 120 caracteres após trim; e-mail é normalizado. A API continua sendo a autoridade para formato de e-mail, unicidade, validade e consumo do convite. Campos não sensíveis permanecem no formulário ao corrigir erro. Senhas e convites não são salvos no storage.
 
-## Google
+O JWT é mantido pelo provider no `sessionStorage` da aba. A página Minha conta sempre consulta `/me` pela restauração da sessão antes de exibir dados. Saída limpa o token e leva ao login; o servidor atual não oferece revogação/logout nem refresh. Respostas 401 e retorno pelo histórico são tratados sem reexibir sessão antiga. Erros de rede permitem tentar novamente. Em 429, o botão aguarda Retry-After ou 60 segundos; não há repetição automática do envio.
 
-O Google é outra forma de entrar na mesma conta Avalon. Para uma conta existente, entre primeiro com a senha Avalon e escolha **Vincular minha conta Google**, usando o mesmo e-mail. A união automática apenas por coincidência de e-mail está desativada. Uma nova conta Google cria um jogador sem permissões de equipe.
+O acesso ao site pelo ChatGPT continua separado da autenticação Duelist Kingdom. As permissões de dados do backend continuam sendo verificadas pelo JWT e guards do servidor. As telas D1 já existentes mantêm seu controle de acesso pelo Sites; cadastro no backend não cria automaticamente membros no D1.
 
-Consulte [GOOGLE-OAUTH.md](../GOOGLE-OAUTH.md) para as variáveis de ambiente, callback e testes. A vinculação e o login reais do proprietário ainda precisam ser concluídos manualmente; testes automatizados utilizam respostas Google simuladas.
+## Jogadores com Google
 
-## Servidor Duelist Kingdom
+O código prepara `google.accounts.id.initialize` e `renderButton`, encaminha o ID token para `POST /auth/google` e mantém o mesmo provider. O backend cria o jogador no primeiro acesso. Não há cadastro de jogador por senha nesse backend.
 
-O provider e o proxy para `https://duelist-kingdom-back.onrender.com` continuam disponíveis para a integração legada. Essa conta remota é separada da conta Avalon. Os contratos de cadastro por convite e autenticação do servidor externo estão em [backend-provider.md](backend-provider.md). Uma conta no backend externo não concede automaticamente permissões no D1 do Avalon.
+Para ativar, configurar `GOOGLE_CLIENT_ID` nas variáveis nativas do site, com o mesmo Client ID Web do backend, e publicar uma nova versão. `/api/auth-config` expõe apenas esse identificador público após verificar a identidade do visitante. Sem configuração, a tela informa que o acesso Google ainda está indisponível e não carrega o SDK. Não usar um Client ID inventado ou o segredo OAuth no navegador.
 
-## Verificação
+Cadastrar a origem `https://duel-arena-tcg-hikari.rodrigohikarin.chatgpt.site` em Authorized JavaScript origins do cliente Web Google. Para desenvolvimento, incluir também a origem localhost utilizada. Referências oficiais: [configuração Google Identity Services](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) e [API JavaScript](https://developers.google.com/identity/gsi/web/reference/js-reference).
 
-Execute `npm test` na raiz. Os testes verificam identidade estável, isolamento entre lojas e jogadores, sessões, convites, vínculo Google e o provider. `scripts/check-account-routes.mjs` verifica os caminhos de conta e jogador, incluindo redirecionamentos antigos.
+## Validação
+
+`node --test tests/auth-flow.test.mjs tests/backend-provider.test.mjs` verifica o consumo dos contratos, normalização, política de senha, validade/concorrência de convites, preservação em conflito de e-mail, erros e restauração/limpeza de sessão. Testes usam respostas controladas; não criam contas no banco de produção. A interface deve ser conferida com o preview do site e o build oficial.

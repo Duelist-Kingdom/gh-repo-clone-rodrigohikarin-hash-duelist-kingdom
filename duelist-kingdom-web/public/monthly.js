@@ -3,6 +3,7 @@
  * As regras de pontuação e títulos ficam no servidor e nos módulos de lib/.
  */
 import { MONTHLY_TIERS } from './monthly-titles.mjs';
+import { decorateRanking } from './ranking-visuals.js';
 (function () {
   let requestVersion = 0,
     lastData = null;
@@ -27,7 +28,9 @@ import { MONTHLY_TIERS } from './monthly-titles.mjs';
     try {
       await window.arenaCloud.flush();
       const res = await fetch(
-        '/api/ranking?month=' +
+        (window.AVALON_SPACE === 'organizer'
+          ? '/api/organizer/ranking?month='
+          : '/api/ranking?month=') +
           encodeURIComponent(month) +
           '&game=' +
           encodeURIComponent(window.arenaGame || 'yugioh') +
@@ -164,6 +167,7 @@ import { MONTHLY_TIERS } from './monthly-titles.mjs';
           tr.insertBefore(td, tr.cells[2]);
         });
       }
+      decorateRanking(document.getElementById('monthlyTable'), data);
     } catch (error) {
       if (version === requestVersion) {
         status.textContent = 'Não foi possível atualizar: ' + error.message;

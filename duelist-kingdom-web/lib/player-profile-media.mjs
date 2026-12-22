@@ -17,7 +17,7 @@ export function imageDimensions(bytes,type) {
   }
   return null;
 }
-async function boundedBytes(request,limit){
+export async function boundedBytes(request,limit){
   if(Number(request.headers.get('content-length'))>limit)throw Object.assign(Error('A imagem excede o tamanho permitido.'),{status:413});
   const reader=request.body?.getReader();if(!reader)throw Error('Escolha uma imagem.');
   const chunks=[];let size=0;

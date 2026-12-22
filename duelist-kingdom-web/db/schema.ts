@@ -40,3 +40,38 @@ export const shopMovements = sqliteTable('shop_movements', {
   actor: text('actor').notNull(), created: text('created').notNull(),
   fingerprint: text('fingerprint').notNull(), applied: integer('applied').notNull().default(0),
 }, t => [primaryKey({columns:[t.store,t.id]}), index('shop_movement_history_idx').on(t.store,t.created)]);
+
+export const calendarOrganizerEvents = sqliteTable('calendar_organizer_events', {
+  id: text('id').primaryKey(), ownerId: text('owner_id').notNull(), data: text('data').notNull(),
+}, t => [index('calendar_organizer_owner_idx').on(t.ownerId)]);
+export const calendarCheckins = sqliteTable('calendar_checkins', {
+  scope: text('scope').notNull(), eventId: text('event_id').notNull(), userId: text('user_id').notNull(),
+  name: text('name').notNull(), status: text('status').notNull(), createdAt: text('created_at').notNull(),
+  confirmedAt: text('confirmed_at'), confirmedBy: text('confirmed_by'),
+  deck: text('deck').notNull().default(''),
+  deckRevision: integer('deck_revision').notNull().default(0),
+}, t => [primaryKey({columns:[t.scope,t.eventId,t.userId]}), index('calendar_checkin_user_idx').on(t.userId)]);
+
+export const desktopConnections = sqliteTable('desktop_connections', {
+ id:text('id').primaryKey(),tokenHash:text('token_hash').notNull(),deviceName:text('device_name').notNull(),
+ userId:text('user_id'),storeId:text('store_id'),state:text('state').notNull(),expiresAt:text('expires_at').notNull(),createdAt:text('created_at').notNull(),
+},t=>[uniqueIndex('desktop_token_hash_idx').on(t.tokenHash),index('desktop_user_idx').on(t.userId)]);
+
+// Diário privado: resultados oficiais continuam exclusivamente em tournaments.
+export const playerTournamentNotes = sqliteTable('player_tournament_notes', {
+  userId:text('user_id').notNull(),scope:text('scope').notNull(),eventId:text('event_id').notNull(),
+  data:text('data').notNull(),revision:integer('revision').notNull().default(1),
+  eventRevision:integer('event_revision').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[primaryKey({columns:[t.userId,t.scope,t.eventId]})]);
+
+export const playerPerformanceGoals = sqliteTable('player_performance_goals',{
+  userId:text('user_id').notNull(),game:text('game').notNull(),
+  top4Target:integer('top4_target').notNull(),winRateTarget:integer('win_rate_target').notNull(),
+  revision:integer('revision').notNull().default(1),
+},t=>[primaryKey({columns:[t.userId,t.game]})]);
+
+// Um vínculo com a própria participação no espaço pessoal antigo.
+export const playerPersonalLinks = sqliteTable('player_personal_links',{
+  userId:text('user_id').primaryKey(),rankingId:text('ranking_id').notNull(),
+  linkedAt:text('linked_at').notNull(),
+});

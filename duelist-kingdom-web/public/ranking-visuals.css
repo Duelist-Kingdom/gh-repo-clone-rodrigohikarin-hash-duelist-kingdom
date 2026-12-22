@@ -1,0 +1,208 @@
+/* Scoped to the ranking: game settings and global light/dark preferences are untouched. */
+.ranking-board {
+  --ranking-accent: #60ddeb;
+  --ranking-gold: #f3d17a;
+  --ranking-bg: #091b29;
+  position: relative;
+  padding: clamp(16px, 3vw, 36px);
+  border: 1px solid var(--ranking-accent);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 85% 0%, #ffffff12, transparent 55%), var(--ranking-bg);
+  box-shadow: inset 0 0 40px #0004;
+  color: #f1f5fb;
+  isolation: isolate;
+}
+.ranking-board .ranking-board-heading {
+  display: block;
+  position: static;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  margin-bottom: 24px;
+}
+.ranking-board-heading > span {
+  color: var(--ranking-accent);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ranking-board .ranking-board-heading h2 {
+  color: var(--ranking-gold);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin: 8px 0;
+}
+.ranking-board .ranking-board-heading p {
+  color: #cbd6e5;
+  font-size: 1rem;
+}
+.ranking-board .ranking-scroll {
+  overflow-x: auto;
+}
+.ranking-board table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  background: transparent;
+}
+.ranking-board thead th {
+  color: #cbd6e5;
+  background: transparent;
+  border: 0;
+  font-size: 0.875rem;
+  padding: 8px 12px;
+}
+.ranking-board tbody tr {
+  background: transparent;
+}
+.ranking-board tbody td {
+  color: #f1f5fb;
+  background: #ffffff06;
+  border-top: 1px solid var(--ranking-medal);
+  border-bottom: 1px solid var(--ranking-medal);
+  padding: 20px 12px;
+  font-size: 1rem;
+}
+.ranking-board tbody td:first-child {
+  border-left: 3px solid var(--ranking-medal);
+  border-radius: 10px 0 0 10px;
+}
+.ranking-board tbody td:last-child {
+  border-right: 1px solid var(--ranking-medal);
+  border-radius: 0 10px 10px 0;
+}
+.ranking-board tbody .ranking-position {
+  color: var(--ranking-medal);
+  font-weight: 800;
+  font-size: 1.7rem;
+  white-space: nowrap;
+}
+.ranking-board tbody td:nth-child(2) {
+  font-weight: 700;
+  min-width: 180px;
+  overflow-wrap: anywhere;
+}
+.ranking-board tbody tr[data-rank='1'] td {
+  background: #f5ce7619;
+  border-top-width: 2px;
+  border-bottom-width: 2px;
+}
+.ranking-board tbody tr[data-rank='1'] td:first-child {
+  box-shadow: -4px 0 20px #e9bc6133;
+}
+.ranking-board tbody tr:hover td {
+  background: #ffffff15;
+}
+.ranking-board tbody tr.player-highlight td {
+  outline: 1px solid #fff9;
+  outline-offset: -4px;
+}
+[data-theme] .ranking-board .monthly-tier {
+  color: #f1f5fb;
+  background: #ffffff12;
+  border-color: #ffffff40;
+}
+.ranking-board .honors-note {
+  color: #cbd6e5;
+}
+.ranking-image-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-top: 20px;
+}
+.ranking-image-tools label {
+  display: grid;
+  gap: 6px;
+  color: #e0e8f3;
+  font-size: 0.875rem;
+}
+.ranking-image-tools select {
+  color: #f1f5fb;
+  background: #17283d;
+  border: 1px solid #8193aa;
+  font-size: 1rem;
+  padding: 10px;
+  border-radius: 8px;
+}
+.ranking-image-tools button.secondary {
+  background: #f1f5fb;
+  color: #122235;
+  border: 1px solid #f1f5fb;
+  font-size: 1rem;
+}
+.ranking-image-tools :focus-visible {
+  outline: 3px solid var(--ranking-gold);
+  outline-offset: 3px;
+}
+.ranking-image-tools [role='status'] {
+  font-size: 0.875rem;
+  color: #d5dfed;
+}
+.ranking-board[data-ranking-game='yugioh'],
+.ranking-board[data-ranking-game='digimon'] {
+  border-radius: 3px 24px;
+  background-image:
+    linear-gradient(120deg, #45d4e50e 1px, transparent 1px),
+    radial-gradient(ellipse at 80% 0%, #48ddeb25, transparent 60%);
+  background-size:
+    40px 40px,
+    auto;
+}
+.ranking-board[data-ranking-game='onepiece'] {
+  border: 3px double var(--ranking-gold);
+  background-image: repeating-linear-gradient(
+    32deg,
+    transparent 0 75px,
+    #d5ae6807 76px 78px
+  );
+}
+.ranking-board[data-ranking-game='lorcana'] {
+  border: 3px double var(--ranking-gold);
+  background-image:
+    radial-gradient(ellipse at 0% 0%, #9553c84d, transparent 65%),
+    radial-gradient(ellipse at 100% 100%, #30a77833, transparent 60%);
+}
+.ranking-board[data-ranking-game='magic'] {
+  border: 3px double var(--ranking-gold);
+  border-radius: 3px;
+  background-image: radial-gradient(ellipse at top, #b37b252b, transparent 65%);
+}
+.ranking-board[data-ranking-game='riftbound'] {
+  border-radius: 3px 28px;
+  background-image:
+    linear-gradient(125deg, transparent 60%, #9676de22 60% 61%, transparent 61%),
+    radial-gradient(ellipse at top right, #8650ce44, transparent 65%);
+}
+.ranking-board[data-ranking-game='pokemon'] {
+  background-image: radial-gradient(ellipse at top, #60b9ec33, transparent 65%);
+}
+.ranking-board[data-ranking-game='gundam'] {
+  border-radius: 2px;
+  border: 3px solid #7e919c;
+  background-image: repeating-linear-gradient(
+    135deg,
+    #ffffff04 0 2px,
+    transparent 2px 30px
+  );
+}
+.ranking-board[data-ranking-game='gundam'] .ranking-board-heading > span,
+.ranking-board[data-ranking-game='digimon'] .ranking-board-heading > span {
+  color: #ffb65c;
+}
+@media (max-width: 600px) {
+  .ranking-board {
+    padding: 14px;
+  }
+  .ranking-board table {
+    min-width: 800px;
+  }
+  .ranking-image-tools label,
+  .ranking-image-tools button {
+    width: 100%;
+  }
+}

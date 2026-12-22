@@ -30,7 +30,7 @@ async function api(path, body) {
     credentials: 'same-origin',
     cache: 'no-store',
     redirect: 'error',
-    headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+    headers: body === undefined ? {} : { 'Content-Type': 'application/json', ...(user ? {'x-avalon-account':user.id} : {}) },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const d = await r.json();
@@ -62,6 +62,9 @@ function clear() {
     $(id).textContent = '';
   $('profileForm').reset();
   $('management').hidden = true;
+  $('personalLink').hidden = true;
+  $('personalLinkPlayer').innerHTML = '';
+  $('personalLinkStatus').textContent = '';
   $('codeLabel').hidden = true;
   $('googleLink').disabled = true;
   $('googleLinkStatus').textContent = '';
@@ -99,6 +102,15 @@ async function load() {
       return;
     }
     user = me.user;
+    const personalLink = await api('/api/player-identity?personal=1');
+    if (version !== epoch) return;
+    if (personalLink.accountId !== user.id) { clear(); return; }
+    $('personalLink').hidden = !personalLink.players.length && !personalLink.rankingId;
+    $('personalLinkPlayer').innerHTML = options(personalLink.players.map(p=>({id:p.rankingId,name:p.name+' · '+p.rankingId})), 'Escolha seu jogador');
+    if (personalLink.rankingId) $('personalLinkPlayer').value = personalLink.rankingId;
+    $('personalLinkPlayer').disabled = !!personalLink.rankingId;
+    $('personalLinkForm').querySelector('button').disabled = !!personalLink.rankingId;
+    $('personalLinkStatus').textContent = personalLink.rankingId ? 'Jogador vinculado: '+personalLink.rankingId : 'Confira o nome e o ID antes de vincular.';
     const googleEnabled = await googleAvailability();
     if (version !== epoch) return;
     $('passwordForm').closest('details').hidden = !me.authMethods.password;
@@ -199,6 +211,13 @@ $('storeFilter').onchange = () => {
   if (data) renderBalances();
 };
 $('refresh').onclick = load;
+$('personalLinkForm').onsubmit = e => {
+  e.preventDefault();
+  submit(e.currentTarget, 'personalLinkStatus', async()=>{
+    await api('/api/player-identity', {action:'link-personal',rankingId:$('personalLinkPlayer').value});
+    await load();
+  }).finally(()=>{ if($('personalLinkPlayer').disabled) $('personalLinkForm').querySelector('button').disabled=true; });
+};
 $('managedStore').onchange = loadManagement;
 $('claimForm').onsubmit = (e) => {
   e.preventDefault();

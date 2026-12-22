@@ -57,6 +57,25 @@
   text-align: left;
   margin: 35px auto 0;
 }
+.independent-role {
+  grid-column: 1 / -1;
+}
+.independent-role .description {
+  max-width: 100%;
+  font-size: 1rem;
+}
+.independent-role small,
+.independent-role .action {
+  font-size: 0.875rem;
+}
+@media (min-width: 1001px) {
+  .role-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .independent-role {
+    grid-column: auto;
+  }
+}
 .role-card {
   display: flex;
   flex-direction: column;

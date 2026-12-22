@@ -13,6 +13,14 @@
   banner.className = 'notice';
   banner.style.margin = '22px 40px 0';
   document.querySelector('.game-tabs').before(banner);
+  if (window.AVALON_SPACE === 'organizer') {
+    if (playerLink) playerLink.href = '/jogador';
+    window.kingdomStore = '';
+    document.body.dataset.storeRole = 'organizer';
+    banner.textContent =
+      'Organizador independente · seus torneios e rankings, sem vínculo com lojas. Esta área não gera créditos.';
+    return;
+  }
   if (!id) {
     banner.textContent =
       'Espaço pessoal anterior · seus torneios antigos permanecem aqui.';

@@ -1,0 +1,3 @@
+import { handle } from '../../../lib/hosted-avalon.mjs';
+export const dynamic = 'force-dynamic';
+export { handle as GET, handle as PUT };

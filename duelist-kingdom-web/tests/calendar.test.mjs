@@ -7,6 +7,9 @@ test('Agenda: permissões, rascunho, publicação, filtros, edição concorrente
   sqlite.exec(
     'CREATE TABLE stores(id TEXT PRIMARY KEY,data TEXT);CREATE TABLE store_members(store TEXT,user TEXT,role TEXT);CREATE TABLE store_records(store TEXT,kind TEXT,id TEXT,data TEXT,PRIMARY KEY(store,kind,id));',
   );
+  sqlite.exec(
+    "CREATE TABLE calendar_organizer_events(id TEXT PRIMARY KEY,owner_id TEXT,data TEXT);CREATE TABLE calendar_checkins(scope TEXT,event_id TEXT,user_id TEXT,name TEXT,status TEXT,created_at TEXT,deck TEXT NOT NULL DEFAULT '',deck_revision INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(scope,event_id,user_id));",
+  );
   sqlite
     .prepare('INSERT INTO stores VALUES(?,?)')
     .run('a', JSON.stringify({ name: 'Loja A', published: true }));

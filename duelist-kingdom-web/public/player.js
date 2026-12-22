@@ -1,4 +1,5 @@
-import {accountStorage as localStorage} from './account-storage.js';
+import { accountStorage as localStorage } from './account-storage.js';
+import { decorateRanking } from './ranking-visuals.js';
 /*
  * Espaço do jogador: leitura de torneios e ranking conforme a seleção atual.
  */
@@ -269,9 +270,14 @@ function render() {
         'Uma nova temporada',
         'O ranking aparece após o encerramento dos torneios do mês.',
       );
+  decorateRanking($('#playerRankTable'), ranking);
 }
 async function load() {
-  window.dispatchEvent(new CustomEvent('avalon-player-selection',{detail:{game,rankingId:playerId()}}));
+  window.dispatchEvent(
+    new CustomEvent('avalon-player-selection', {
+      detail: { game, rankingId: playerId() },
+    }),
+  );
   const version = ++request;
   $('#playerStatus').textContent = 'Atualizando dados da temporada…';
   $('#playerStatus').classList.remove('player-error');

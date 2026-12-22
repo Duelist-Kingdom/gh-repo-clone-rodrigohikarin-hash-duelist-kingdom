@@ -9,6 +9,20 @@ export async function storeAccess(db, req, write = false) {
   const user = req.headers.get('oai-authenticated-user-id');
   if (!user) throw Object.assign(Error('Entre com sua conta.'), { status: 401 });
   const store = storeId(req);
+  if (new URL(req.url).pathname.startsWith('/api/organizer/')) {
+    if (store)
+      throw Object.assign(Error('A organização independente não pode usar uma loja.'), {
+        status: 403,
+      });
+    // O escopo é derivado da sessão, nunca de um ID enviado pelo navegador.
+    return {
+      user,
+      scope: 'organizer:' + user,
+      role: 'organizer',
+      store: null,
+      organizer: true,
+    };
+  }
   // Sem loja selecionada, preserva o espaço pessoal da conta.
   if (!store) return { user, scope: user, role: 'owner', store: null };
   const row = await db

@@ -1,0 +1,57 @@
+/* Navegação compartilhada com Minha conta, na paleta do jogador. */
+body.player-navigation {--account-nav-width:260px;--text:var(--ink);}
+body.player-navigation > .account-sidebar {
+  position:fixed;width:var(--account-nav-width);height:100dvh;
+  padding:26px 18px 18px;background:var(--surface);
+}
+.player-navigation .account-sidebar .brand {font-size:19px;letter-spacing:.12em;}
+.player-navigation .account-sidebar .brand-words {font-size:19px;letter-spacing:.12em;}
+.player-navigation .account-sidebar .brand-words > span {font-size:11px;letter-spacing:0;}
+.player-navigation .account-sidebar-brand {flex-shrink:0;}
+.player-navigation .account-sidebar nav {flex-shrink:0;overflow:visible;margin:0;padding:0;}
+.player-navigation .account-sidebar nav a {font-size:15px;color:var(--ink);}
+.player-navigation .account-sidebar nav a:hover {background:var(--soft);border-color:var(--line);}
+.player-navigation .account-sidebar nav a[aria-current] {
+  background:var(--accent-soft);border-color:var(--accent-border);
+  color:var(--accent);box-shadow:inset 3px 0 var(--accent);
+}
+.player-navigation .account-nav-caption {font-size:12px;line-height:1.5;}
+.player-navigation .account-nav-group {font-size:14px;}
+.player-navigation .shell {margin-left:var(--account-nav-width);min-width:0;}
+.player-navigation .account-topbar {
+  margin-left:0;position:relative;height:auto;min-height:82px;
+  padding:16px clamp(16px,3vw,40px);background:var(--header);
+  border-top:2px solid var(--gold);gap:12px;flex-wrap:wrap;
+}
+.player-navigation .account-topbar > span {font-size:14px;}
+.player-navigation .account-topbar > div {gap:12px;flex-wrap:wrap;}
+.player-navigation .player-account-link {
+  padding:10px 14px;border:1px solid var(--accent-border);border-radius:12px;
+  text-decoration:none;color:var(--accent);font-size:14px;font-weight:650;
+}
+.player-navigation .theme-switch button {min-height:44px;font-size:14px;}
+.player-navigation main {min-width:0;}
+.player-navigation #accountMain:focus {outline:none;}
+.player-navigation section {scroll-margin-top:28px;}
+@media (max-width:860px) {
+  body.player-navigation > .account-sidebar {width:min(300px,85vw);}
+  body.player-navigation.account-menu-open {overflow:hidden;}
+  .player-navigation.account-menu-open .account-sidebar {transform:translateX(0);visibility:visible;}
+  .player-navigation.account-menu-open .account-menu-backdrop {
+    display:block;position:fixed;inset:0;z-index:40;border:0;border-radius:0;
+    background:#020b13a8;padding:0;width:100%;height:100dvh;
+  }
+  .player-navigation .shell {margin-left:0;}
+  body.player-navigation .account-topbar {position:sticky;top:0;z-index:30;padding:12px 16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;}
+  .player-navigation .account-topbar > span {display:none;}
+  body.player-navigation .account-topbar > div {display:contents;}
+  .player-navigation .player-account-link {justify-self:end;}
+  .player-navigation .account-sidebar .brand {justify-content:flex-start;}
+  .player-navigation .account-sidebar .brand > img {width:44px;height:44px;}
+  .player-navigation section {scroll-margin-top:150px;}
+}
+@media (max-width:600px) {
+  body.player-navigation .account-topbar {grid-template-columns:auto 1fr;gap:8px;}
+  .player-navigation .theme-switch {grid-column:1/-1;justify-content:flex-end;}
+}
+@media (prefers-reduced-motion:no-preference) {html:has(.player-navigation) {scroll-behavior:smooth;}}

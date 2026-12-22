@@ -1,9 +1,18 @@
 import { betterAuth } from 'better-auth';
 import { randomUUID } from 'node:crypto';
+import { recoveryMailer } from './recovery-email.mjs';
 
 export function createAvalonAuth(
   database,
-  { secret, baseURL, local = false, googleClientId, googleClientSecret } = {},
+  {
+    secret,
+    baseURL,
+    local = false,
+    googleClientId,
+    googleClientSecret,
+    sendResetPassword,
+    backgroundTask,
+  } = {},
 ) {
   if (typeof secret !== 'string' || secret.length < 32)
     throw Error('Configure AVALON_AUTH_SECRET no servidor.');
@@ -20,7 +29,14 @@ export function createAvalonAuth(
     baseURL: origin,
     basePath: '/api/avalon-auth',
     trustedOrigins: [origin],
-    emailAndPassword: { enabled: true, minPasswordLength: 12, maxPasswordLength: 128 },
+    emailAndPassword: {
+      enabled: true,
+      minPasswordLength: 12,
+      maxPasswordLength: 128,
+      resetPasswordTokenExpiresIn: 15 * 60,
+      revokeSessionsOnPasswordReset: true,
+      ...(sendResetPassword ? { sendResetPassword } : {}),
+    },
     user: { modelName: 'avalon_user' },
     socialProviders: googleConfigured(googleClientId, googleClientSecret)
       ? {
@@ -53,6 +69,7 @@ export function createAvalonAuth(
       cookieCache: { enabled: false },
     },
     advanced: {
+      ...(backgroundTask ? { backgroundTasks: { handler: backgroundTask } } : {}),
       useSecureCookies: !local,
       defaultCookieAttributes: { httpOnly: true, sameSite: 'lax', secure: !local },
       database: { generateId: () => randomUUID() },
@@ -69,6 +86,8 @@ export function createAvalonAuth(
         '/sign-up/email': { window: 60, max: 3 },
         '/sign-in/social': { window: 60, max: 10 },
         '/link-social': { window: 60, max: 5 },
+        '/request-password-reset': { window: 60, max: 3 },
+        '/reset-password': { window: 60, max: 5 },
       },
     },
   });
@@ -84,13 +103,15 @@ export function googleConfigured(id, secret) {
 }
 
 const cache = new WeakMap();
-export function hostedAuth(env) {
+export function hostedAuth(env, backgroundTask) {
   let auth = cache.get(env.DB);
-  if (!auth) {
+  if (!auth || (backgroundTask && !auth.options.advanced?.backgroundTasks)) {
     auth = createAvalonAuth(env.DB, {
       secret: env.AVALON_AUTH_SECRET,
       googleClientId: env.AVALON_GOOGLE_CLIENT_ID,
       googleClientSecret: env.AVALON_GOOGLE_CLIENT_SECRET,
+      sendResetPassword: recoveryMailer(env),
+      backgroundTask,
       baseURL:
         env.AVALON_AUTH_URL ||
         'https://duel-arena-tcg-hikari.rodrigohikarin.chatgpt.site',
@@ -176,6 +197,9 @@ const authEndpoints = new Set([
   '/sign-in/social',
   '/link-social',
   '/callback/google',
+  '/recovery-config',
+  '/request-password-reset',
+  '/reset-password',
 ]);
 export async function handleAvalonAuth(auth, request) {
   const url = new URL(request.url),
@@ -183,6 +207,13 @@ export async function handleAvalonAuth(auth, request) {
   if (!authEndpoints.has(path))
     return Response.json({ error: 'Operação não disponível.' }, { status: 404 });
   const googleEnabled = !!auth.options.socialProviders?.google;
+  const recoveryEnabled =
+    typeof auth.options.emailAndPassword?.sendResetPassword === 'function';
+  if (path === '/recovery-config' && request.method === 'GET')
+    return Response.json(
+      { enabled: recoveryEnabled },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
   if (path === '/providers' && request.method === 'GET')
     return Response.json({ googleEnabled }, { headers: { 'Cache-Control': 'no-store' } });
   if (path === '/callback/google') {
@@ -224,6 +255,8 @@ export async function handleAvalonAuth(auth, request) {
       '/revoke-sessions': [],
       '/sign-in/social': ['provider'],
       '/link-social': ['provider'],
+      '/request-password-reset': ['email'],
+      '/reset-password': ['newPassword', 'token'],
     }[path];
     if (
       !body ||
@@ -246,6 +279,34 @@ export async function handleAvalonAuth(auth, request) {
         { error: 'Informe um nome de 2 a 80 caracteres.' },
         { status: 400 },
       );
+    if (['/request-password-reset', '/reset-password'].includes(path)) {
+      if (!recoveryEnabled)
+        return Response.json(
+          { error: 'A recuperação por e-mail aguarda ativação pela administração.' },
+          { status: 503, headers: { 'Cache-Control': 'no-store' } },
+        );
+      if (url.search)
+        return Response.json({ error: 'Parâmetros não permitidos.' }, { status: 400 });
+      if (path === '/request-password-reset') {
+        if (
+          typeof body.email !== 'string' ||
+          body.email.length > 320 ||
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())
+        )
+          return Response.json({ error: 'Informe um e-mail válido.' }, { status: 400 });
+        body.email = body.email.trim().toLowerCase();
+      } else if (
+        typeof body.token !== 'string' ||
+        !/^[A-Za-z0-9_-]{20,256}$/.test(body.token) ||
+        typeof body.newPassword !== 'string' ||
+        body.newPassword.length < 12 ||
+        body.newPassword.length > 128
+      )
+        return Response.json(
+          { error: 'Confira o link e use uma senha de 12 a 128 caracteres.' },
+          { status: 400 },
+        );
+    }
     if (['/sign-in/social', '/link-social'].includes(path)) {
       if (body.provider !== 'google')
         return Response.json({ error: 'Provedor não permitido.' }, { status: 400 });
@@ -281,7 +342,9 @@ export async function handleAvalonAuth(auth, request) {
       request = new Request(request.url, {
         method: request.method,
         headers: request.headers,
-        body: raw,
+        body: ['/request-password-reset', '/reset-password'].includes(path)
+          ? JSON.stringify(body)
+          : raw,
       });
   } else if (request.method !== 'GET' || !['/ok', '/get-session'].includes(path))
     return Response.json({ error: 'Método não permitido.' }, { status: 405 });

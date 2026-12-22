@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Conectar Avalon Windows</title>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/avalon.css" />
+    <link rel="stylesheet" href="/calendar.css" />
+    <link rel="stylesheet" href="/avalon-refined.css" />
+  </head>
+  <body class="avalon-refresh calendar-page">
+    <header>
+      <a href="/inicio" class="brand">AVALON</a>
+      <nav>
+        <a href="/calendario">Calendário</a>
+        <a href="/conta">Minha conta</a>
+      </nav>
+    </header>
+    <main>
+      <section id="manage">
+        <p class="eyebrow">SITE E APLICATIVO CONECTADOS</p>
+        <h1>Conectar o Windows à loja</h1>
+        <p>
+          Autorize somente uma solicitação iniciada por você no aplicativo Avalon. Esta
+          conexão permite ler os pré-check-ins da loja e confirmar presença. A inclusão no
+          torneio acontece no computador, sob seu comando.
+        </p>
+        <p id="pair-status" role="status"></p>
+        <form id="pair-form" hidden>
+          <label>
+            Computador
+            <input id="pair-device" readonly />
+          </label>
+          <label>
+            Loja autorizada
+            <select id="pair-store" required></select>
+          </label>
+          <div class="wide">
+            <p>
+              O acesso dura até 30 dias. Você pode revogá-lo abaixo a qualquer momento.
+            </p>
+            <button id="save" type="submit">Autorizar este computador</button>
+          </div>
+        </form>
+      </section>
+      <section>
+        <h2>Computadores autorizados</h2>
+        <p>A revogação bloqueia novas consultas e confirmações pelo aplicativo.</p>
+        <div id="pair-connections"></div>
+      </section>
+    </main>
+    <script type="module" src="/desktop-connection.js"></script>
+  </body>
+</html>
